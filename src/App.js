@@ -1,25 +1,31 @@
+/* Default Imports */
 import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import {BrowserRouter as Router, Route, Switch} from 'react-router-dom';
+
+/* Pages */
+import LinkedList from './pages/LinkedList';
+import Stack from './pages/Stack';
+import Queue from './pages/Queue';
+import BinaryTree from './pages/BinaryTree';
+import GraphTheory from "./pages/GraphTheory";
+
+/* Components */
+import Navbar from './components/Navbar';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <React.Fragment>
+      <Router>
+          <Navbar/>
+        <Switch>
+          <Route path="/" exact component={LinkedList}/>
+          <Route path="/stack" component={Stack}/>
+          <Route path="/queue" component={Queue}/>
+          <Route path="/bst" component={BinaryTree}/>
+          <Route path="/gt" component={GraphTheory}/>
+        </Switch>
+      </Router>
+    </React.Fragment>
   );
 }
 
