@@ -22,7 +22,7 @@ function App() {
                 <Navbar/>
                 <Switch>
                     {/* <Route path="/" exact component={Introduction}/> */}
-                    <Route path="/" exact component={LinkedList}/>
+                    <Route path="/DsVisually" exact component={LinkedList}/>
                     <Route path="/stack" component={Stack}/>
                     <Route path="/queue" component={Queue}/>
                     <Route path="/bst" component={BinaryTree}/>
