@@ -1,6 +1,6 @@
 self.__precacheManifest = (self.__precacheManifest || []).concat([
   {
-    "revision": "e05bf3abffb6214ac1ee631f65121fc4",
+    "revision": "04dc757a3bdd3efba51c8801fd3bebf5",
     "url": "/DsVisually/index.html"
   },
   {
