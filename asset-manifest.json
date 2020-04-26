@@ -1,0 +1,25 @@
+{
+  "files": {
+    "main.css": "/DsVisually/static/css/main.387e7247.chunk.css",
+    "main.js": "/DsVisually/static/js/main.9a83fccd.chunk.js",
+    "main.js.map": "/DsVisually/static/js/main.9a83fccd.chunk.js.map",
+    "runtime-main.js": "/DsVisually/static/js/runtime-main.c8c3bffc.js",
+    "runtime-main.js.map": "/DsVisually/static/js/runtime-main.c8c3bffc.js.map",
+    "static/js/2.b7191626.chunk.js": "/DsVisually/static/js/2.b7191626.chunk.js",
+    "static/js/2.b7191626.chunk.js.map": "/DsVisually/static/js/2.b7191626.chunk.js.map",
+    "index.html": "/DsVisually/index.html",
+    "precache-manifest.af40e10e577486c395aa309f865ccc82.js": "/DsVisually/precache-manifest.af40e10e577486c395aa309f865ccc82.js",
+    "service-worker.js": "/DsVisually/service-worker.js",
+    "static/css/main.387e7247.chunk.css.map": "/DsVisually/static/css/main.387e7247.chunk.css.map",
+    "static/js/2.b7191626.chunk.js.LICENSE.txt": "/DsVisually/static/js/2.b7191626.chunk.js.LICENSE.txt",
+    "static/media/D.png": "/DsVisually/static/media/D.dab394c6.png",
+    "static/media/GD1.png": "/DsVisually/static/media/GD1.8aea8a14.png",
+    "static/media/UD.png": "/DsVisually/static/media/UD.0ccb2317.png"
+  },
+  "entrypoints": [
+    "static/js/runtime-main.c8c3bffc.js",
+    "static/js/2.b7191626.chunk.js",
+    "static/css/main.387e7247.chunk.css",
+    "static/js/main.9a83fccd.chunk.js"
+  ]
+}
