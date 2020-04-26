@@ -76,7 +76,7 @@ const LinkedList = () => {
     return (
         <React.Fragment>
             <div className="container">
-                <Explanation name={"Linked-List"} type="SLL"/>
+                <Explanation name={"Linked-List"} type="SLL" isSketchAvailable={true}/>
             </div>
             <div className="d-flex flex-wrap justify-content-center">
                 <Alert variant="success">Enter values to add Or Enter Index of the value to remove from List.</Alert>
@@ -97,7 +97,7 @@ const LinkedList = () => {
             </div>
             <hr/>
             <div className="container">
-                <Explanation name={"Doubly-Linked-List"} type={"DLL"}/>
+                <Explanation name={"Doubly-Linked-List"} type={"DLL"} isSketchAvailable={true}/>
             </div>
             <div className="d-flex m-3 flex-wrap justify-content-around">
                 <ButtonGroup>

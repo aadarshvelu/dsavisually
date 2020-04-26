@@ -1,22 +1,20 @@
 import React from "react";
-import {Badge} from "react-bootstrap";
+import {Badge, ButtonGroup} from "react-bootstrap";
+import {FaLongArrowAltLeft} from 'react-icons/fa';
 
 const QueueExpSketch = () => {
 
     return (
         <React.Fragment>
-            <div className="col d-flex flex-wrap justify-content-around">
+            <ButtonGroup className="d-flex flex-wrap justify-content-center">
+            <p style={{fontSize : "30px"}}>DeQueue</p>
+            <FaLongArrowAltLeft size={"50px"} color="black"/>
                 <h1><Badge variant={'primary'} border="dark">elem 1</Badge></h1>
-            </div>
-            <div className="col d-flex flex-wrap justify-content-around">
+            <FaLongArrowAltLeft size={"50px"} color="black"/>
                 <h1><Badge variant={'warning'} border="dark">elem 2</Badge></h1>
-            </div>
-            <div className="col d-flex flex-wrap justify-content-around">
-                <h1><Badge variant={'info'} border="dark">elem 3</Badge></h1>
-            </div>
-            <div className="col d-flex flex-wrap justify-content-around">
-                <h1><Badge variant={'dark'} border="dark">elem 4</Badge></h1>
-            </div>
+            <FaLongArrowAltLeft size={"50px"} color="black"/>
+            <p style={{fontSize : "30px"}}>EnQueue</p>
+            </ButtonGroup>
         </React.Fragment>
     )
 

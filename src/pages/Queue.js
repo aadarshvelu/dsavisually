@@ -41,7 +41,7 @@ const Queue = () => {
     return (
         <React.Fragment>
             <div className="container">
-                <Explanation name={"queue"} type={"queue"}/>
+                <Explanation name={"Queue"} type={"queue"} isSketchAvailable={true}/>
                 <div className="d-flex m-3 flex-wrap justify-content-around">
                     <ButtonGroup>
                         <FormControl id={'textField'} type={"text"} placeholder={"Enter a value to Enqueue!"}

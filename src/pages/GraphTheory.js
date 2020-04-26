@@ -8,7 +8,7 @@ const GraphTheory = () => {
 
     return (
         <div className="container">
-            <Explanation type="GT" name={"Graphs"}/>
+            <Explanation type="GT" name={"Graphs"} isSketchAvailable={false}/>
             <MainContents/>
             <GraphSketch/>
         </div>

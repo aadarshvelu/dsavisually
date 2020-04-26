@@ -45,7 +45,7 @@ const Stack = () => {
     return (
         <React.Fragment>
             <div className="container">
-                <Explanation name={"Stack"} type={"stack"}/>
+                <Explanation name={"Stack"} type={"stack"} isSketchAvailable={true}/>
                 <div className="d-flex m-3 flex-wrap justify-content-around">
                     <ButtonGroup>
                         <FormControl id={'textField'} type={"text"} placeholder={"Enter a value to push!"}

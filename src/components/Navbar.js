@@ -8,22 +8,24 @@ import {NavLink, Link} from 'react-router-dom';
 const NavBar = () => {
     return (
         <Navbar sticky="top" bg="dark" variant="dark" expand="md">
-            <Navbar.Brand href="#home">DsVisually</Navbar.Brand>
+            <Navbar.Brand href="#home" style={{fontFamily: "'Satisfy', 'cursive'", fontSize : "20px"}}>DSvisually</Navbar.Brand>
             <Navbar.Toggle aria-controls="basic-navbar-nav"/>
-            <Navbar.Collapse className="justify-content-center" id="basic-navbar-nav">
+            <Navbar.Collapse className="justify-content-end" id="basic-navbar-nav">
                 <Nav className="justify-content-end">
-                    <NavLink className="nav-link" exact to="/" activeClassName="active">Introduction</NavLink>
-                    <NavLink className="nav-link" exact to="/LL" activeClassName="active">LinkedList</NavLink>
-                    <NavLink className="nav-link" to="/stack" activeClassName="active">Stack</NavLink>
-                    <NavLink className="nav-link" to="/queue" activeClassName="active">Queue</NavLink>
-                    <NavLink className="nav-link" to="/bst" activeClassName="active">Binary Tree</NavLink>
-                    <NavLink className="nav-link" to="/gt" activeClassName="active">Graph Theory</NavLink>
-                    <NavDropdown title="Sorting" id="collasible-nav-dropdown">
+                    {/* TODO: V2 Release! */}
+                    {/* <NavLink className="nav-link" exact to="/" activeClassName="active">Introduction</NavLink> */}
+                    <NavLink className="nav-link" exact to="/" activeClassName="active" style={{fontFamily: "'Pragati Narrow', sans-serif", fontSize : "20px"}}>LinkedList</NavLink>
+                    <NavLink className="nav-link" to="/stack" activeClassName="active"style={{fontFamily: "'Pragati Narrow', sans-serif", fontSize : "20px"}}>Stack</NavLink>
+                    <NavLink className="nav-link" to="/queue" activeClassName="active"style={{fontFamily: "'Pragati Narrow', sans-serif", fontSize : "20px"}}>Queue</NavLink>
+                    <NavLink className="nav-link" to="/bst" activeClassName="active"style={{fontFamily: "'Pragati Narrow', sans-serif", fontSize : "20px"}}>Binary Tree</NavLink>
+                    <NavLink className="nav-link" to="/gt" activeClassName="active"style={{fontFamily: "'Pragati Narrow', sans-serif", fontSize : "20px"}}>Graph Theory</NavLink>
+                    <NavLink className="nav-link" to="/heaps" activeClassName="active"style={{fontFamily: "'Pragati Narrow', sans-serif", fontSize : "20px"}}>Heaps</NavLink>
+                    {/* TODO: V2 Release! */}
+                    {/* <NavDropdown title="Sorting Algorithms" id="collasible-nav-dropdown">
                         <NavDropdown.Divider/>
-                        <NavLink className="dropdown-item" to="/bubbleSort" activeClassName="active">Bubble
-                            Sort</NavLink>
+                        <NavLink className="dropdown-item" to="/bubbleSort" activeClassName="active">Bubble Sort</NavLink>
                         <NavDropdown.Divider/>
-                    </NavDropdown>
+                    </NavDropdown> */}
                 </Nav>
             </Navbar.Collapse>
         </Navbar>

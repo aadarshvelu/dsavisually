@@ -60,7 +60,7 @@ const BinaryTree = () => {
     return (
         <React.Fragment>
             <div className="container">
-                <Explanation name="BinaryTree" type={"BST"}/>
+                <Explanation name={"Binary Tree"} type={"BST"} isSketchAvailable={true}/>
                 <Alert variant="success">
                     <Alert.Heading>Hey,</Alert.Heading>
                     <p>
