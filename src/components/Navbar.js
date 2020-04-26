@@ -14,12 +14,12 @@ const NavBar = () => {
                 <Nav className="justify-content-end">
                     {/* TODO: V2 Release! */}
                     {/* <NavLink className="nav-link" exact to="/" activeClassName="active">Introduction</NavLink> */}
-                    <NavLink className="nav-link" exact to="/DsVisually" activeClassName="active" style={{fontFamily: "'Pragati Narrow', sans-serif", fontSize : "20px"}}>LinkedList</NavLink>
-                    <NavLink className="nav-link" to="/stack" activeClassName="active"style={{fontFamily: "'Pragati Narrow', sans-serif", fontSize : "20px"}}>Stack</NavLink>
-                    <NavLink className="nav-link" to="/queue" activeClassName="active"style={{fontFamily: "'Pragati Narrow', sans-serif", fontSize : "20px"}}>Queue</NavLink>
-                    <NavLink className="nav-link" to="/bst" activeClassName="active"style={{fontFamily: "'Pragati Narrow', sans-serif", fontSize : "20px"}}>Binary Tree</NavLink>
-                    <NavLink className="nav-link" to="/gt" activeClassName="active"style={{fontFamily: "'Pragati Narrow', sans-serif", fontSize : "20px"}}>Graph Theory</NavLink>
-                    <NavLink className="nav-link" to="/heaps" activeClassName="active"style={{fontFamily: "'Pragati Narrow', sans-serif", fontSize : "20px"}}>Heaps</NavLink>
+                    <NavLink className="nav-link" exact to="/DsVisually/" activeClassName="active" style={{fontFamily: "'Pragati Narrow', sans-serif", fontSize : "20px"}}>LinkedList</NavLink>
+                    <NavLink className="nav-link" to="/DsVisually/stack" activeClassName="active"style={{fontFamily: "'Pragati Narrow', sans-serif", fontSize : "20px"}}>Stack</NavLink>
+                    <NavLink className="nav-link" to="/DsVisually/queue" activeClassName="active"style={{fontFamily: "'Pragati Narrow', sans-serif", fontSize : "20px"}}>Queue</NavLink>
+                    <NavLink className="nav-link" to="/DsVisually/bst" activeClassName="active"style={{fontFamily: "'Pragati Narrow', sans-serif", fontSize : "20px"}}>Binary Tree</NavLink>
+                    <NavLink className="nav-link" to="/DsVisually/gt" activeClassName="active"style={{fontFamily: "'Pragati Narrow', sans-serif", fontSize : "20px"}}>Graph Theory</NavLink>
+                    <NavLink className="nav-link" to="/DsVisually/heaps" activeClassName="active"style={{fontFamily: "'Pragati Narrow', sans-serif", fontSize : "20px"}}>Heaps</NavLink>
                     {/* TODO: V2 Release! */}
                     {/* <NavDropdown title="Sorting Algorithms" id="collasible-nav-dropdown">
                         <NavDropdown.Divider/>

@@ -22,12 +22,12 @@ function App() {
                 <Navbar/>
                 <Switch>
                     {/* <Route path="/" exact component={Introduction}/> */}
-                    <Route path="/DsVisually" exact component={LinkedList}/>
-                    <Route path="/stack" component={Stack}/>
-                    <Route path="/queue" component={Queue}/>
-                    <Route path="/bst" component={BinaryTree}/>
-                    <Route path="/gt" component={GraphTheory}/>
-                    <Route path='/heaps' component={Heaps}/>
+                    <Route path="/DsVisually/" exact component={LinkedList}/>
+                    <Route path="DsVisually/stack" component={Stack}/>
+                    <Route path="DsVisually/queue" component={Queue}/>
+                    <Route path="DsVisually/bst" component={BinaryTree}/>
+                    <Route path="DsVisually/gt" component={GraphTheory}/>
+                    <Route path='DsVisually/heaps' component={Heaps}/>
                     {/* <Route path='/bubbleSort' component={BubbleSort}/> */}
                 </Switch>
       </Router>
