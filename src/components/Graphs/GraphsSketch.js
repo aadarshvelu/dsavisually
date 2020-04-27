@@ -8,7 +8,7 @@ import BFS from "./BFS";
 
 import DFS from "./DFS";
 
-const GraphSketch = () => {
+const sketch = () => {
 
     return (
         <React.Fragment>
@@ -32,4 +32,4 @@ const GraphSketch = () => {
 
 };
 
-export default GraphSketch;
+export default sketch;

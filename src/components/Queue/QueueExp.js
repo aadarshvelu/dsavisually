@@ -1,6 +1,6 @@
 import React from 'react';
 
-const QueueExp = () => {
+const explanation = () => {
 
     return (
         <React.Fragment>
@@ -39,4 +39,4 @@ const QueueExp = () => {
 
 };
 
-export default QueueExp;
+export default explanation;

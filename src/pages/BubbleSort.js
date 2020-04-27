@@ -1,13 +1,13 @@
 import React from 'react';
 import Explanation from "../components/Explanation";
-import BSortSketch from "../components/Sorting/BSort/BSortSketch";
+import BSortSketch from "../components/Sorting/BubbleSort/BubbleSortSketch";
 
-const sort = () => {
+const BubbleSort = () => {
 
     return (
         <React.Fragment>
             <div className="container">
-                <Explanation name={"Bubble Sort"} type={"BSort"} isSketchAvailable={false}/>
+                <Explanation name={"BubbleSort"} type={"BubbleSort"} isSketchAvailable={false}/>
                 <BSortSketch/>
             </div>
         </React.Fragment>
@@ -15,4 +15,4 @@ const sort = () => {
 
 };
 
-export default sort;
+export default BubbleSort;

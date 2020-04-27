@@ -8,7 +8,7 @@ import {Button, ButtonGroup, FormControl, Alert} from "react-bootstrap";
 
 const BinaryTree = () => {
 
-    let fValue;
+    let textFieldValue;
 
     const [list, updateList] = React.useState(new Array(7));
 
@@ -16,7 +16,7 @@ const BinaryTree = () => {
 
         let newList = [...list];
 
-        let value = parseInt(fValue);
+        let value = parseInt(textFieldValue);
 
         if (newList[0] === undefined) {
             newList[0] = value;
@@ -79,7 +79,7 @@ const BinaryTree = () => {
                 <div className="d-flex m-3 flex-wrap justify-content-around">
                     <ButtonGroup>
                         <FormControl autoComplete={"false"} id={'textField'} type={"text"}
-                                     placeholder={"Enter a value to Add!"} onChange={(e) => (fValue = e.target.value)}/>
+                                     placeholder={"Enter a value to Add!"} onChange={(e) => (textFieldValue = e.target.value)}/>
                         <Button className="btn" variant="outline-primary" onClick={pushValue}>Add</Button>
                         <Button className="btn" variant="outline-danger" onClick={reset}>RESET</Button>
                     </ButtonGroup>

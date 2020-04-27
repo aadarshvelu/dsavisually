@@ -1,6 +1,6 @@
 import React from "react";
 
-const BSTExp = () => {
+const explanation = () => {
 
     return (
         <React.Fragment>
@@ -20,4 +20,4 @@ const BSTExp = () => {
 
 };
 
-export default BSTExp;
+export default explanation;

@@ -1,7 +1,7 @@
 import React from "react";
 import {Badge} from "react-bootstrap";
 
-const StackExpSketch = () => {
+const explanationSketch = () => {
 
     return (
         <React.Fragment>
@@ -23,4 +23,4 @@ const StackExpSketch = () => {
 
 };
 
-export default StackExpSketch;
+export default explanationSketch;

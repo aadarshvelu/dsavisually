@@ -2,7 +2,7 @@ import React from "react";
 import {Badge, ButtonGroup} from "react-bootstrap";
 import {FaLongArrowAltLeft} from 'react-icons/fa';
 
-const QueueExpSketch = () => {
+const explanationSketch = () => {
 
     return (
         <React.Fragment>
@@ -20,4 +20,4 @@ const QueueExpSketch = () => {
 
 };
 
-export default QueueExpSketch;
+export default explanationSketch;

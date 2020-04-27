@@ -6,9 +6,7 @@ import {FiArrowUpRight} from 'react-icons/fi';
 
 import {FiArrowUpLeft} from 'react-icons/fi';
 
-const BSTSketch = (props) => {
-
-    console.log(props.list);
+const sketch = (props) => {
 
     return (
         <React.Fragment>
@@ -97,4 +95,4 @@ const BSTSketch = (props) => {
 
 };
 
-export default BSTSketch;
+export default sketch;

@@ -1,6 +1,6 @@
 import React from 'react';
 
-const SLLExp = () => {
+const explanation = () => {
 
     return (
         <React.Fragment>
@@ -35,4 +35,4 @@ const SLLExp = () => {
 
 };
 
-export default SLLExp;
+export default explanation;

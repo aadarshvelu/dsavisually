@@ -1,16 +1,22 @@
 import React from 'react';
 
-import {Accordion, Card} from 'react-bootstrap';
+import { Accordion, Card } from 'react-bootstrap';
 
 /* Explanations */
+
+/* Data Structures Explanation */
 import SLLExplanation from './LinkedList/SLLExp';
 import DLLExplanation from './LinkedList/DLLExp';
 import StackExplanation from './Stack/StackExp';
-import QueueExplanation from './Queue/queueExp';
+import QueueExplanation from './Queue/QueueExp';
 import BSTExplanation from './BinaryTree/BSTExp';
-import BSortExplanation from "./Sorting/BSort/BSortExp";
 import GraphExplanation from './Graphs/GraphsExp';
 import HeapsExplanation from './Heaps/HeapsExp';
+
+/* Sorting Algorithms Explanation */
+import BSortExplanation from "./Sorting/BubbleSort/BubbleSortExp";
+import SelectionSortExplanation from './Sorting/SelectionSort/SelectionSortExp';
+import InsertionSortExplanation from './Sorting/InsertionSort/InsertionSortExp';
 
 /* Explanation Sketches */
 import SLLExpSketch from "./LinkedList/SSLExpSketch";
@@ -18,7 +24,6 @@ import DLLExpSketch from "./LinkedList/DLLExpSketch";
 import StackExpSketch from "./Stack/StackExpSketch";
 import QueueExpSketch from "./Queue/QueueExpSketch";
 import BSTExpSketch from "./BinaryTree/BSTExpStekch";
-// import GTExpSketch from "./Graphs/GraphExpSketch";
 
 const Explanation = (props) => {
 
@@ -56,7 +61,7 @@ const Explanation = (props) => {
                 <GraphExplanation/>
             );
             break;
-        case "BSort" :
+        case "BubbleSort" :
             content = (
                <BSortExplanation/>
             );
@@ -66,6 +71,16 @@ const Explanation = (props) => {
                 <HeapsExplanation/>
             );
             break;
+        case "SelectionSort" :
+            content = (
+                <SelectionSortExplanation/>
+            );
+            break;   
+        case "insertSort" :
+            content = (
+                <InsertionSortExplanation/>
+            );
+            break;     
         default :
             break;
     }
@@ -98,9 +113,6 @@ const Explanation = (props) => {
                         <div className="col" style={{display: (props.type === "BST" || props.type === "heaps") ? 'block' : 'none'}}>
                             <BSTExpSketch/>
                         </div>
-                        {/* <div className="col" style={{display: (props.type === "GT") ? 'block' : 'none'}}>
-                            <GTExpSketch/>
-                        </div> */}
                     </Card.Body>
                 </Accordion.Collapse>
             </Card>

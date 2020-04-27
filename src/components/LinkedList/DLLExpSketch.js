@@ -3,7 +3,7 @@ import {Badge, ButtonGroup} from "react-bootstrap";
 
 import {MdCompareArrows} from 'react-icons/md';
 
-const DLLExpSketch = () => {
+const sketch = () => {
 
     return (
         <React.Fragment>
@@ -22,4 +22,4 @@ const DLLExpSketch = () => {
 
 };
 
-export default DLLExpSketch;
+export default sketch;

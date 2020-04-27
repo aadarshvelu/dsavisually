@@ -4,7 +4,7 @@ import {Badge} from "react-bootstrap";
 import {FaArrowsAltH} from 'react-icons/fa'
 import {GiPerson} from 'react-icons/gi';
 
-const GraphExpSketch = () => {
+const explanationSketch = () => {
 
     return (
         <React.Fragment>
@@ -62,4 +62,4 @@ const GraphExpSketch = () => {
 
 };
 
-export default GraphExpSketch;
+export default explanationSketch;

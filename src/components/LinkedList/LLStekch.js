@@ -4,7 +4,7 @@ import {Badge} from 'react-bootstrap';
 import {FaLongArrowAltRight} from 'react-icons/fa';
 import {MdCompareArrows} from 'react-icons/md';
 
-const LLStekch = (props) => {
+const sketch = (props) => {
 
     const colorContainer = [
         "Primary",
@@ -25,4 +25,4 @@ const LLStekch = (props) => {
     );
 };
 
-export default LLStekch;
+export default sketch;

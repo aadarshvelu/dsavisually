@@ -4,7 +4,7 @@ import QueueSketch from '../Queue/QueueSketch';
 
 const BFS = () => {
 
-    let value;
+    let textFieldValue;
 
     const [pointerDOM, updatePointer] = React.useState(0);
 
@@ -13,6 +13,8 @@ const BFS = () => {
     const [visitedArrayDOM, updateVisitedArray] = React.useState([0, 0, 0, 0, 0, 0]);
 
     const [consoleDOM, updateConsole] = React.useState([]);
+
+    const [isStarted, updateStarted] = React.useState(false);
 
     let pointer = 0, visitedArray = [0, 0, 0, 0, 0, 0], queue = [];
 
@@ -28,6 +30,16 @@ const BFS = () => {
             [10, [2, 5]]
         ]
     );
+
+    const checkTheInput = () => {
+        let list = [...arr];
+        for (let i = 0;i < list.length;i++) {
+            if (list[i] === parseInt(textFieldValue)) {
+                BFS();
+                break;
+            }
+        }
+    }
 
     React.useEffect(() => {
         setTimeout(() => {
@@ -53,12 +65,13 @@ const BFS = () => {
     };
 
     const BFS = () => {
+        updateStarted(true);
         queue = [...queueDOM];
         visitedArray = [...visitedArrayDOM];
         pointer = pointerDOM;
         if (queue.length === 0) {
-            enQueue(parseInt(value));
-            hadVisited(parseInt(value));
+            enQueue(parseInt(textFieldValue));
+            hadVisited(parseInt(textFieldValue));
         }
         pointer = deQueue();
         let adjacency = getAdjacentOfValues(pointer);
@@ -66,7 +79,6 @@ const BFS = () => {
             enQueue(adjacency[i]);
             visitedArray[arr.indexOf(adjacency[i])] = 1;
         }
-        console.log(pointer);
         if (pointer !== pointerDOM) {
             updateConsole([...consoleDOM, pointer]);
         }
@@ -103,6 +115,7 @@ const BFS = () => {
         updatePointer(0);
         updateQueue([]);
         updateConsole([]);
+        updateStarted(false);
         console.clear();
     };
 
@@ -145,12 +158,13 @@ const BFS = () => {
                     </div>
                     <div className="row">
                         <p style={{fontSize: "30px"}}>Pointer : </p>
-                        <h2 style={{paddingLeft: "10px"}}><Badge variant={"dark"}>{pointerDOM}</Badge></h2></div>
+                        <h2 style={{paddingLeft: "10px"}}><Badge variant={"dark"}>{pointerDOM}</Badge></h2>
+                    </div>
                     <div className="d-flex flex-wrap justify-content-center">
                         <ButtonGroup>
                             <FormControl id={'textField'} type={"text"} placeholder={"Enter a value to Start BFS!"}
-                                         onChange={(e) => (value = e.target.value)}/>
-                            <button onClick={BFS} className="btn btn-outline-success">Start</button>
+                                         onChange={(e) => (textFieldValue = e.target.value)}/>
+                            <button onClick={checkTheInput} className="btn btn-outline-success" disabled={isStarted}>Start</button>
                             <button onClick={flush} className="btn btn-outline-danger">Reset</button>
                         </ButtonGroup>
                     </div>

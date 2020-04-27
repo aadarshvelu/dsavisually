@@ -4,7 +4,7 @@ import StackSketch from "../Stack/StackSketch";
 
 const DFS = () => {
 
-    let value;
+    let textFieldValue;
 
     const [pointerDOM, updatePointer] = React.useState(0);
 
@@ -13,6 +13,8 @@ const DFS = () => {
     const [visitedArrayDOM, updateVisitedArray] = React.useState([0, 0, 0, 0, 0, 0]);
 
     const [consoleDOM, updateConsole] = React.useState([]);
+
+    const [isStarted, updateStarted] = React.useState(false);
 
     let pointer = 0, visitedArray = [0, 0, 0, 0, 0, 0], stack = [];
 
@@ -28,6 +30,16 @@ const DFS = () => {
             [10, [2, 5]]
         ]
     );
+
+    const checkTheInput = () => {
+        let list = [...arr];
+        for (let i = 0;i < list.length;i++) {
+            if (list[i] === parseInt(textFieldValue)) {
+                startDFS();
+                break;
+            }
+        }
+    }
 
     React.useEffect(() => {
         setTimeout(() => {
@@ -113,14 +125,16 @@ const DFS = () => {
         updateVisitedArray([0, 0, 0, 0, 0, 0]);
         updatePointer(0);
         updateConsole([]);
+        updateStarted(false);
         console.clear();
     };
 
     const startDFS = () => {
-        push(parseInt(value));
-        hadVisited(parseInt(value));
-        pointer = parseInt(value);
-        updateConsole([...consoleDOM, value]);
+        updateStarted(true);
+        push(parseInt(textFieldValue));
+        hadVisited(parseInt(textFieldValue));
+        pointer = parseInt(textFieldValue);
+        updateConsole([...consoleDOM, textFieldValue]);
         rePaintDOM();
     };
 
@@ -170,13 +184,12 @@ const DFS = () => {
             <div className="d-flex flex-wrap justify-content-center">
                 <ButtonGroup>
                     <FormControl id={'textField2'} type={"text"} placeholder={"Enter a value to Start DFS! "}
-                                 onChange={(e) => (value = e.target.value)}/>
-                    <button onClick={startDFS} className="btn btn-outline-success">Start</button>
+                                 onChange={(e) => (textFieldValue = e.target.value)}/>
+                    <button onClick={checkTheInput} className="btn btn-outline-success" disabled={isStarted}>Start</button>
                     <button onClick={flush} className="btn btn-outline-danger">Reset</button>
                 </ButtonGroup>
             </div>
-            <br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/>
-        </React.Fragment>
+         </React.Fragment>
     )
 
 };

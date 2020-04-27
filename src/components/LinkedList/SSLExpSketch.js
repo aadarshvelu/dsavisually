@@ -3,7 +3,7 @@ import React from "react";
 
 import {FaLongArrowAltRight} from 'react-icons/fa';
 
-const SSLExpSketch = () => {
+const sketch = () => {
 
     return (
         <React.Fragment>
@@ -23,4 +23,4 @@ const SSLExpSketch = () => {
 
 };
 
-export default SSLExpSketch;
+export default sketch;

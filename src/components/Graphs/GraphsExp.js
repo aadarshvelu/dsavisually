@@ -1,6 +1,6 @@
 import React from "react";
 
-const GraphExp = () => {
+const explanation = () => {
 
     return (
         <React.Fragment>
@@ -25,4 +25,4 @@ const GraphExp = () => {
 
 };
 
-export default GraphExp;
+export default explanation;
