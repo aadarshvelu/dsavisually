@@ -17,6 +17,7 @@ import HeapsExplanation from './Heaps/HeapsExp';
 import BSortExplanation from "./Sorting/BubbleSort/BubbleSortExp";
 import SelectionSortExplanation from './Sorting/SelectionSort/SelectionSortExp';
 import InsertionSortExplanation from './Sorting/InsertionSort/InsertionSortExp';
+import QuickSortExplanation from './Sorting/QuickSort/QuickSortSketch';
 
 /* Explanation Sketches */
 import SLLExpSketch from "./LinkedList/SSLExpSketch";
@@ -81,6 +82,11 @@ const Explanation = (props) => {
                 <InsertionSortExplanation/>
             );
             break;     
+        case "quickSort" :
+            content = (
+                <QuickSortExplanation/>
+            );
+            break;   
         default :
             break;
     }

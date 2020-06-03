@@ -26,6 +26,8 @@ const NavBar = () => {
                         <NavDropdown.Divider/>
                         <NavLink className="dropdown-item" to="/insertionSort" activeClassName="active">Insertion Sort</NavLink>
                         <NavDropdown.Divider/>
+                        <NavLink className="dropdown-item" to="/quickSort" activeClassName="active">Quick Sort</NavLink>
+                        <NavDropdown.Divider/>
                     </NavDropdown>
                 </Nav>
             </Navbar.Collapse>

@@ -12,6 +12,7 @@ import BubbleSort from './pages/BubbleSort';
 import Heaps from './pages/Heaps';
 import SelectionSort from './pages/SelectionSort';
 import InsertionSort from './pages/InsertionSort';
+import QuickSort from './pages/QuickSort';
 
 /* Components */
 import Navbar from './components/Navbar';
@@ -31,6 +32,7 @@ function App() {
                   <Route path='/bubbleSort' component={BubbleSort}/>
                   <Route path='/selectionSort' component={SelectionSort}/>
                   <Route path='/insertionSort' component={InsertionSort}/>
+                  <Route path='/quickSort' component={QuickSort}/>
               </Switch>
             </Router>
         </React.Fragment>
