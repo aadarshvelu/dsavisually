@@ -1,8 +1,7 @@
 import  React from 'react';
 import { Badge } from "react-bootstrap";
-import { FaRegArrowAltCircleUp } from 'react-icons/fa';
 
-const StackMap = (props) => {
+const StackSketch = (props) => {
 
     const colorContainer = [
         "Primary",
@@ -13,14 +12,15 @@ const StackMap = (props) => {
         "Info"
     ];
 
-    return(
+    return (
         <React.Fragment>
             <div className="col d-flex flex-wrap justify-content-around">
-                <h1><Badge variant={colorContainer[Math.floor(Math.random() * 6)].toLowerCase()} border="dark" >{props.name}</Badge></h1>
+                <h1><Badge variant={colorContainer[Math.floor(Math.random() * 6)].toLowerCase()}
+                           border="dark">{props.value}</Badge></h1>
             </div>
         </React.Fragment>
     )
 
-}
+};
 
-export default StackMap;
+export default StackSketch;
