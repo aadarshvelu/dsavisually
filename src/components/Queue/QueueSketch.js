@@ -1,6 +1,6 @@
 import React from 'react';
 import {Badge} from 'react-bootstrap';
-import {FaRegArrowAltCircleRight} from 'react-icons/fa';
+import { FaRegArrowAltCircleLeft } from 'react-icons/fa';
 
 const Sketch = (props) => {
 
@@ -15,9 +15,9 @@ const Sketch = (props) => {
 
     return (
         <React.Fragment>
+            <FaRegArrowAltCircleLeft size="40px" style={{paddingTop: "20px", paddingLeft: "4px"}}/>
             <h1 style={{paddingLeft: "18px"}}><Badge
                 variant={colorContainer[Math.floor(Math.random() * 6)].toLowerCase()}>{props.value}</Badge></h1>
-            <FaRegArrowAltCircleRight size="40px" style={{paddingTop: "20px", paddingLeft: "4px"}}/>
         </React.Fragment>
     )
 
