@@ -12,22 +12,17 @@ const explanation = () => {
                         and deallocating memory.</p>
                 </li>
                 <li>
-                    <p>Insertion and Deletion. Insertion and deletion of nodes are really easier.</p>
+                    <p>Insertion and deletion of nodes are really easier.</p>
                 </li>
                 <li>
                     <p>No Memory Wastage.</p>
                 </li>
+                <p>A Real World Example : </p>
                 <li>
-                    <p>Implementation.</p>
+                    <p>For Dynamic memory allocation, We use linked list of free blocks.</p>
                 </li>
                 <li>
-                    <p>Memory Usage.</p>
-                </li>
-                <li>
-                    <p>Traversal.</p>
-                </li>
-                <li>
-                    <p>Reverse Traversing.</p>
+                    <p>Maintaining directory of names.</p>
                 </li>
             </ul>
         </React.Fragment>

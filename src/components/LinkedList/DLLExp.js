@@ -8,6 +8,15 @@ const explanation = () => {
                 The first link points to the previous node in the list and the second link points to the next node in
                 the list. The first node of the list has its previous link pointing to NULL similarly the last node of
                 the list has its next node pointing to NULL.</p>
+            <p>A Real World Example : </p>
+            <ul>
+                <li>
+                    <p>Image viewer – Previous and next images are linked</p>
+                </li>
+                <li>
+                    <p>Music Player – Songs in music player are linked to previous and next song.</p>
+                </li>
+            </ul>
         </React.Fragment>
     )
 

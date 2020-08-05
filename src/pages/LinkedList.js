@@ -1,120 +1,38 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 
-import LLSketch from '../components/LinkedList/LLStekch';
+/* List Requirements */
+import SSList from '../components/LinkedList/SSList'
+import DLList from '../components/LinkedList/DLList'
 import Explanation from '../components/Explanation';
 
-import {Button, ButtonGroup, FormControl, Alert} from 'react-bootstrap';
+/* Animations */
+import animateExplanationVariant from '../components/Animations/ExplanationVariants';
+import animateInputVariant from '../components/Animations/InputBoxVariants';
+import animateNoteVariant from '../components/Animations/NoteSectionVariants';
 
 const LinkedList = () => {
-
-    let value = undefined;
-
-    const [SLList, updateSLList] = React.useState([]);
-    const [DLList, updateDLList] = React.useState([]);
-
-    const SLLPushValue = () => {
-        if (value !== undefined && value !== '') {
-            let newSLList = [...SLList];
-            newSLList.push(value);
-            updateSLList(newSLList);
-            flush();
-        }
-    };
-
-    const DLLPushValue = () => {
-        if (value !== undefined && value !== '') {
-            let newDLList = [...DLList];
-            newDLList.push(value);
-            updateDLList(newDLList);
-            flush();
-        }
-    };
-
-    const SLLPopValue = () => {
-        if (value !== undefined && value !== '' && value < SLList.length) {
-            let newSLList = [];
-            for (let i in SLList) {
-                if (i === value) {
-                    // Ignore
-                } else {
-                    newSLList.push(SLList[i]);
-                }
-            }
-            updateSLList(newSLList);
-        }
-        flush();
-    };
-
-    const DLLPopValue = () => {
-        if (value !== undefined && value !== '' && value < DLList.length) {
-            let newDLList = [];
-            for (let i in DLList) {
-                if (i === value) {
-                    // Ignore
-                } else {
-                    newDLList.push(DLList[i]);
-                }
-            }
-            updateDLList(newDLList);
-        }
-        flush();
-    };
-
-    const resetSLL = () => {
-        updateSLList([]);
-    };
-
-    const resetDLL = () => {
-        updateDLList([]);
-    };
-
-    const flush = () => {
-        document.getElementById('textField1').value = "";
-        document.getElementById('textField2').value = "";
-    };
-
-    return (
+    return ( 
         <React.Fragment>
             <div className="container">
-                <Explanation name={"Linked-List"} type="SLL" isSketchAvailable={true}/>
-            </div>
-            <div className="d-flex flex-wrap justify-content-center">
-                <Alert variant="success">Enter values to add Or Enter Index of the value to remove from List.</Alert>
-            </div>
-            <div className="d-flex m-3 flex-wrap justify-content-around">
-                <ButtonGroup>
-                    <FormControl id={'textField1'} type={"text"} placeholder={"Enter a value to Add!"}
-                                 onChange={(e) => (value = e.target.value)}/>
-                    <Button className="btn" variant="outline-primary" onClick={SLLPushValue}>Add</Button>
-                    <Button className="btn" variant="outline-danger" onClick={SLLPopValue}>Remove</Button>
-                    <Button className="btn" variant="outline-info" onClick={resetSLL}>Reset</Button>
-                </ButtonGroup>
-            </div>
-            <div className="row m-2">
-                {SLList.map((val, key) => (
-                    <LLSketch type={"SLL"} value={val} key={key}/>
-                ))}
-            </div>
-            <hr/>
-            <div className="container">
-                <Explanation name={"Doubly-Linked-List"} type={"DLL"} isSketchAvailable={true}/>
-            </div>
-            <div className="d-flex m-3 flex-wrap justify-content-around">
-                <ButtonGroup>
-                    <FormControl id={'textField2'} type={"text"} placeholder={"Enter a value to Add!"}
-                                 onChange={(e) => (value = e.target.value)}/>
-                    <Button className="btn" variant="outline-primary" onClick={DLLPushValue}>Add</Button>
-                    <Button className="btn" variant="outline-danger" onClick={DLLPopValue}>Remove</Button>
-                    <Button className="btn" variant="outline-info" onClick={resetDLL}>Reset</Button>
-                </ButtonGroup>
-            </div>
-            <div className="row m-2">
-                {DLList.map((val, key) => (
-                    <LLSketch type={"DLL"} value={val} key={key}/>
-                ))}
+                <motion.div className="pt-3" variants={animateExplanationVariant}  initial="initial" whileHover="hover" animate="animate">
+                    <Explanation name={"Linked-List"} type="SLL" isSketchAvailable={true}/>
+                </motion.div>
+                <motion.div className="d-flex flex-wrap justify-content-center pt-4" drag dragConstraints={{ left: 0, right: 0, top: 0, bottom: 0 }} dragElastic={1} variants={animateNoteVariant} initial="initial" whileHover="hover" animate="animate">
+                    <div className="alert alert-danger" style={{ width: '550px' }}>Enter Values To Add Or Enter Index Of The Value To Remove From List, Hover To See The Memory Address Of The Element, The Below Visualization Visualized As In The Diagram In The Above Collapse.</div>
+                </motion.div>
+                <motion.div variants={animateInputVariant} initial="initial"  animate="animate">
+                    <SSList/>
+                </motion.div>
+                <motion.div className="pt-3" variants={animateExplanationVariant} initial="initial" whileHover="hover" animate="animate">
+                    <Explanation name={"Doubly-Linked-List"} type={"DLL"} isSketchAvailable={true}/>
+                </motion.div>
+                <motion.div variants={animateInputVariant} initial="initial"  animate="animate">   
+                    <DLList/>
+                </motion.div>
             </div>
         </React.Fragment>
-    );
-};
-
+     );
+}
+ 
 export default LinkedList;
