@@ -19,8 +19,13 @@ h1, h2, h3, h4, h5 {
     font-size: xx-large;
 } 
 
+.img-thumbnail {
+    background-color: transparent;
+    border: none;
+}
+
 hr {
-    border: 0.5px dashed black
+    border: 0.1px dashed #393838;
 }
 
 li {
@@ -40,7 +45,9 @@ p {
 }
 
 body::-webkit-scrollbar {
-    width: 0;
+    width: 8px;
+    border-radius: 25px;
+    background: #2d2626;
 }
 
 .table-responsive::-webkit-scrollbar-track {

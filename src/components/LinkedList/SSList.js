@@ -56,7 +56,7 @@ const SLList = () => {
         <React.Fragment>
             <div className="d-flex m-3 flex-wrap justify-content-around">
                 <div className="form-inline">
-                    <Form.Control type={"text"} ref={inputRef} placeholder={"Enter a value to Enqueue!"}
+                    <Form.Control type={"text"} ref={inputRef} style={{ width: '200px' }} placeholder={"Enter a value to Enqueue!"}
                                   onKeyDown={onSubmit}/>
                     <motion.button type="button" variants={animateBtnVariant} animate="animate" whileTap="tap"
                                    whileHover="hover" className="btn btn-success" onClick={SLLPushValue}>Add

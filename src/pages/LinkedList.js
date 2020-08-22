@@ -27,7 +27,7 @@ const LinkedList = () => {
                 <motion.div className="pt-3" variants={animateExplanationVariant} initial="initial" whileHover="hover" animate="animate">
                     <Explanation name={"Doubly-Linked-List"} type={"DLL"} isSketchAvailable={true}/>
                 </motion.div>
-                <motion.div variants={animateInputVariant} initial="initial"  animate="animate">   
+                <motion.div variants={animateInputVariant} style={{ marginBottom: '150px' }} initial="initial"  animate="animate">
                     <DLList/>
                 </motion.div>
             </div>
