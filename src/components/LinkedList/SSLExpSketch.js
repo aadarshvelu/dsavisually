@@ -1,7 +1,7 @@
 import {Badge, ButtonGroup} from "react-bootstrap";
 import React from "react";
 
-import SLLArt from '../../assets/Ex/SLList.svg'
+import SLLArt from '../../assets/Ex/list/SLList.svg'
 
 const sketch = () => {
 

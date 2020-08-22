@@ -19,6 +19,10 @@ h1, h2, h3, h4, h5 {
     font-size: xx-large;
 } 
 
+h1 {
+    font-size: 60px;
+}
+
 .img-thumbnail {
     background-color: transparent;
     border: none;
@@ -45,9 +49,7 @@ p {
 }
 
 body::-webkit-scrollbar {
-    width: 8px;
-    border-radius: 25px;
-    background: #2d2626;
+    display: none;
 }
 
 .table-responsive::-webkit-scrollbar-track {

@@ -1,5 +1,5 @@
 import React from "react";
-import DLLArt from '../../assets/Ex/DLList.svg'
+import DLLArt from '../../assets/Ex/list/DLList.svg'
 
 const sketch = () => {
 
