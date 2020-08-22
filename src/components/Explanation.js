@@ -92,11 +92,12 @@ const Explanation = (props) => {
     }
 
     return (
-        <Accordion className="py-3">
+        <div className="d-flex justify-content-center">
+            <Accordion style={{ width: '700px' }} className="py-3">
             <Card>
                 <Accordion.Toggle as={Card.Header} eventKey="0">
                     <h5 style={{textAlign: "center"}}>What is {props.name} ?</h5>
-                    <h1 style={{textAlign: "center", fontSize: '12px'}}>( tap to know )</h1>
+                    <h1 style={{textAlign: "center", fontSize: '16px'}}>( tap to know )</h1>
                 </Accordion.Toggle>
                 <Accordion.Collapse eventKey="0">
                     <Card.Body>
@@ -123,6 +124,7 @@ const Explanation = (props) => {
                 </Accordion.Collapse>
             </Card>
         </Accordion>
+        </div>
     );
 };
 

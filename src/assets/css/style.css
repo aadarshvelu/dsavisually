@@ -2,6 +2,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Pragati+Narrow:wght@400&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Lemon&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Abel&display=swap');
 
 * {
     margin: 0;
@@ -9,19 +10,44 @@
 }
 
 body {
-    background-color: lightblue;
+    background-image: linear-gradient(to left, #65379B 0%, #886AEA 53%, #6457C6 100%);
 }
 
-h1, h2, h3, h4, h5{
-    font-family: 'Red Hat Text', sans-serif;
+h1, h2, h3, h4, h5 {
+    font-family: 'Abel', sans-serif;
+    font-weight: bolder;
+    font-size: xx-large;
 } 
 
+.img-thumbnail {
+    background-color: transparent;
+    border: none;
+}
+
+hr {
+    border: 0.1px dashed #393838;
+}
+
+li {
+    margin-left: 40px;
+}
+
+div {
+    font-family: 'Abel', sans-serif;
+    font-weight: bold;
+    font-size: large;
+}
+
 p {
-    font-family: 'Lemon', cursive;
+    font-family: 'Abel', sans-serif;
+    font-weight: bolder;
+    font-size: larger;
 }
 
 body::-webkit-scrollbar {
-    width: 0;
+    width: 8px;
+    border-radius: 25px;
+    background: #2d2626;
 }
 
 .table-responsive::-webkit-scrollbar-track {
@@ -37,7 +63,7 @@ body::-webkit-scrollbar {
 }
 
 .table-responsive::-webkit-scrollbar-thumb {
-    height: 1px;
+    width: 2px;
     background-color: rgba(0, 0, 0, 0.82);
     border-radius: 40px;
 }
