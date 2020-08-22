@@ -11,9 +11,6 @@ const explanation = () => {
             </p>
             <ul>
                 <li>
-                    <p>Stack is an ordered list of similar data type.</p>
-                </li>
-                <li>
                     <p>Stack is a LIFO(Last in First out) structure or we can say FILO(First in Last out).</p>
                 </li>
                 <li>
@@ -25,6 +22,11 @@ const explanation = () => {
                     <p>Stack is said to be in Overflow state when it is completely full and is said to be in Underflow
                         state if it is completely empty.</p>
                 </li>
+            </ul>
+            <p>A Real World Example : </p>
+            <ul>
+                <li> Compiler Uses Stack To Detect The Brackets Is Correct. </li>
+                <li> A Deck Of Cards. </li>
             </ul>
         </React.Fragment>
     )
