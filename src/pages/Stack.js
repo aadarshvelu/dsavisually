@@ -3,7 +3,7 @@ import React from 'react';
 import Explanation from "../components/Explanation";
 import StackSketch from "../components/Stack/StackSketch";
 
-import { ButtonGroup, FormControl} from "react-bootstrap";
+import { FormControl} from "react-bootstrap";
 import {motion} from "framer-motion";
 import animateBtnVariant from "../components/Animations/ButtonGrpVariants";
 import animateExplanationVariant from "../components/Animations/ExplanationVariants";
