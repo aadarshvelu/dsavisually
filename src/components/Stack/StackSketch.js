@@ -6,7 +6,6 @@ const StackSketch = (props) => {
 
     const colorContainer = [
         "Primary",
-        "light",
         "Success",
         "Danger",
         "Warning",

@@ -9,7 +9,6 @@ const sketch = (props) => {
 
     const colorContainer = [
         "Primary",
-        "light",
         "Success",
         "Danger",
         "Warning",
