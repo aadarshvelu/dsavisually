@@ -19,6 +19,27 @@ h1, h2, h3, h4, h5 {
     font-size: xx-large;
 } 
 
+.card {
+    box-shadow: 2px 1px 20px 3px #000000b8;
+}
+
+.form-inline {
+    box-shadow: 2px 3px 20px 5px black;
+    box-shadow: 1px 4px 20px 0 #000000b8;
+}
+
+.alert {
+    box-shadow: 1px 4px 20px 0 #000000b8;
+}
+
+.dropdown-toggle {
+    padding-top: 10px;
+}
+
+.nav-link {
+    padding-left: 25px;
+}
+
 h1 {
     font-size: 60px;
 }
