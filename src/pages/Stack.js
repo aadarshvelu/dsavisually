@@ -4,7 +4,7 @@ import Explanation from "../components/Explanation";
 import StackSketch from "../components/Stack/StackSketch";
 
 import { FormControl} from "react-bootstrap";
-import {motion} from "framer-motion";
+import {motion, AnimatePresence} from "framer-motion";
 import animateBtnVariant from "../components/Animations/ButtonGrpVariants";
 import animateExplanationVariant from "../components/Animations/ExplanationVariants";
 import animateInputVariant from '../components/Animations/InputBoxVariants';
@@ -23,24 +23,13 @@ const Stack = () => {
 
     const pushValue = () => {
         if (value !== undefined && value !== '') {
-            let newList = [];
-            newList.push(value);
-            for (let i in list) {
-                newList.push(list[i]);
-            }
-            updateList(newList);
+            updateList([...list, value ]);
             flush();
         }
     };
 
     const popValue = () => {
-        let newList = [];
-        for (let i in list) {
-            if (i !== '0') {
-                newList.push(list[i]);
-            }
-        }
-        updateList(newList);
+        updateList([...list.slice(0, list.length-1)]);
         flush();
     };
 
@@ -75,9 +64,15 @@ const Stack = () => {
                         </div>
                     </div>
                 </motion.div>
-                {list.map((elem, key) => (
-                    <StackSketch value={elem} key={key}/>
-                ))}
+                    <div className="d-flex flex-column-reverse">
+                        <AnimatePresence>
+                            {list.map((elem, key) => (
+                                <motion.div key={key} exit={{ x: (key % 2 === 1) ? '-100vw' : '100vw' }}>
+                                    <StackSketch value={elem} key={key} index={key}/>
+                                </motion.div>
+                            ))}
+                        </AnimatePresence>
+                    </div>
             </div>
         </React.Fragment>
     );

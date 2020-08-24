@@ -22,14 +22,16 @@ const StackSketch = (props) => {
             transition: {
                 type: 'spring',
                 duration: 1.5,
-                ease: 'easeOut'
+                ease: 'easeOut',
+                when: "beforeChildren",
+                staggerChildren: 0.3,
             }
         }
     }
 
     return (
         <React.Fragment>
-            <motion.div variants={stackVariants} initial={"initial"} animate={"animate"} drag dragConstraints={{ left: 0, right: 0, top: 0, bottom: 0 }} dragElastic={1} className="col d-flex flex-wrap justify-content-around">
+            <motion.div className={"d-flex justify-content-around"} key={props.index} variants={stackVariants} initial={"initial"} animate={"animate"} drag dragConstraints={{ left: 0, right: 0, top: 0, bottom: 0 }} dragElastic={1}>
                 <h1><Badge variant={colorContainer[Math.floor(Math.random() * 6)].toLowerCase()}
                            border="dark">{props.value}</Badge></h1>
             </motion.div>
