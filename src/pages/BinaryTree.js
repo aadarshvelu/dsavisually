@@ -5,12 +5,23 @@ import Explanation from "../components/Explanation";
 import BSTSketch from "../components/BinaryTree/BSTSketch";
 
 import {Button, ButtonGroup, FormControl, Alert} from "react-bootstrap";
+import {motion} from "framer-motion";
+import animateBtnVariant from "../components/Animations/ButtonGrpVariants";
+import animateExplanationVariant from "../components/Animations/ExplanationVariants";
+import animateInputVariant from "../components/Animations/InputBoxVariants";
+import animateNoteVariant from "../components/Animations/NoteSectionVariants";
 
 const BinaryTree = () => {
 
     let textFieldValue;
 
     const [list, updateList] = React.useState(new Array(7));
+
+    const onSubmit = (evt) => {
+        if (evt.keyCode === 13) {
+            pushValue()
+        }
+    }
 
     const pushValue = () => {
 
@@ -60,30 +71,40 @@ const BinaryTree = () => {
     return (
         <React.Fragment>
             <div className="container">
-                <Explanation name={"Binary Tree"} type={"BST"} isSketchAvailable={true}/>
-                <Alert variant="success">
-                    <Alert.Heading>Hey,</Alert.Heading>
-                    <p>
-                        You can only add up to 7 values only.Duplications and negative values are not allowed. So I
-                        preferred some values Or please start the root from Greater than 15 or above for convenience.
-                        First Sketch the given values in your mind or in a paper. Then try it out,
-                    </p>
-                    <hr/>
-                    <p className="mb-0 row">
-                        <div className="col">[22, 10, 30, 5, 12, 24, 35]</div>
-                        <div className="col">[55, 60, 30, 88, 13, 40, 57]</div>
-                        <div className="col">[15, 22, 64, 10, 8, 12, 20]</div>
-                        <div className="col">[33, 66, 11, 15, 3, 99, 44]</div>
-                    </p>
-                </Alert>
-                <div className="d-flex m-3 flex-wrap justify-content-around">
-                    <ButtonGroup>
-                        <FormControl autoComplete={"false"} id={'textField'} type={"text"}
-                                     placeholder={"Enter a value to Add!"} onChange={(e) => (textFieldValue = e.target.value)}/>
-                        <Button className="btn" variant="outline-primary" onClick={pushValue}>Add</Button>
-                        <Button className="btn" variant="outline-danger" onClick={reset}>RESET</Button>
-                    </ButtonGroup>
-                </div>
+                <motion.div className="pt-3" variants={animateExplanationVariant}  initial="initial" whileHover="hover" animate="animate" style={{ marginTop: '20px' }}>
+                    <Explanation name={"Binary Tree"} type={"BST"} isSketchAvailable={true}/>
+                </motion.div>
+                <motion.div className="d-flex flex-wrap justify-content-center pt-4" drag dragConstraints={{ left: 0, right: 0, top: 0, bottom: 0 }} dragElastic={1} variants={animateNoteVariant} initial="initial" whileHover="hover" animate="animate">
+                    <Alert variant="success">
+                        <Alert.Heading>Hey,</Alert.Heading>
+                        <p>
+                            You can only add up to 7 values only.Duplications and negative values are not allowed. So I
+                            preferred some values Or please start the root from Greater than 15 or above for convenience.
+                            First Sketch the given values in your mind or in a paper. Then try it out,
+                        </p>
+                        <hr/>
+                        <p className="mb-0 row">
+                            <div className="col">[22, 10, 30, 5, 12, 24, 35]</div>
+                            <div className="col">[55, 60, 30, 88, 13, 40, 57]</div>
+                            <div className="col">[15, 22, 64, 10, 8, 12, 20]</div>
+                            <div className="col">[33, 66, 11, 15, 3, 99, 44]</div>
+                        </p>
+                    </Alert>
+                </motion.div>
+                <motion.div variants={animateInputVariant} initial="initial"  animate="animate" style={{ marginTop: '50px' }}>
+                    <div className="d-flex m-3 flex-wrap justify-content-around">
+                        <div className="form-inline">
+                            <FormControl autoComplete={"false"} id={'textField'} type={"text"} style={{ width: '200px' }}
+                                         placeholder={"Enter a value to Add!"} onChange={(e) => (textFieldValue = e.target.value)} onKeyDown={onSubmit}/>
+                            <motion.button type="button" variants={animateBtnVariant} animate="animate" whileTap="tap"
+                                           whileHover="hover" className="btn btn-success"  onClick={pushValue}>Push
+                            </motion.button>
+                            <motion.button type="button" variants={animateBtnVariant} animate="animate" whileTap="tap"
+                                           whileHover="hover" className="btn btn-info" onClick={reset}>Reset
+                            </motion.button>
+                        </div>
+                    </div>
+                </motion.div>
                 <BSTSketch list={list}/>
                 <hr/>
             </div>
