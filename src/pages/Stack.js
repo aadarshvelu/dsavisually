@@ -5,6 +5,7 @@ import StackSketch from "../components/Stack/StackSketch";
 
 import { FormControl} from "react-bootstrap";
 import {motion, AnimatePresence} from "framer-motion";
+
 import animateBtnVariant from "../components/Animations/ButtonGrpVariants";
 import animateExplanationVariant from "../components/Animations/ExplanationVariants";
 import animateInputVariant from '../components/Animations/InputBoxVariants';
