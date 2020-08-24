@@ -43,17 +43,19 @@ const Sketch = (props) => {
 
     return (
         <React.Fragment>
-            <motion.div variants={arrowVariants} initial={"initial"} animate={"animate"}>
-                {
-                    (props.index !== 0)
-                        ? <FaLongArrowAltLeft size={"50px"} color="black" style={{ marginLeft: '8px', marginTop: '15px' }} />
-                        : null
-                }
-            </motion.div>
-            <motion.div variants={listVariants} initial={"initial"} animate={"animate"} whileHover={"hover"}>
-                <h1 style={{paddingLeft: "18px"}}><Badge
-                    variant={colorContainer[Math.floor(Math.random() * 6)].toLowerCase()}>{props.value}</Badge></h1>
-            </motion.div>
+            <div className="row">
+                <motion.div variants={arrowVariants} initial={"initial"} animate={"animate"}>
+                    {
+                        (props.index !== 0)
+                            ? <FaLongArrowAltLeft size={"50px"} color="black" style={{ marginLeft: '35px', marginTop: '15px' }} />
+                            : null
+                    }
+                </motion.div>
+                <motion.div variants={listVariants} initial={"initial"} animate={"animate"} whileHover={"hover"}>
+                    <h1 className={"pl-3"}><Badge
+                        variant={colorContainer[Math.floor(Math.random() * 6)].toLowerCase()}>{props.value}</Badge></h1>
+                </motion.div>
+            </div>
         </React.Fragment>
     )
 

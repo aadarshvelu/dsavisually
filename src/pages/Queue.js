@@ -2,7 +2,7 @@ import React from 'react';
 import Explanation from "../components/Explanation";
 import {Button, ButtonGroup, Form, FormControl} from "react-bootstrap";
 import QueueSketch from "../components/Queue/QueueSketch";
-import {motion} from "framer-motion";
+import {AnimatePresence, motion} from "framer-motion";
 import animateBtnVariant from "../components/Animations/ButtonGrpVariants";
 import animateExplanationVariant from "../components/Animations/ExplanationVariants";
 import animateInputVariant from '../components/Animations/InputBoxVariants';
@@ -62,9 +62,13 @@ const Queue = () => {
                     </div>
                 </motion.div>
                 <div className="row mt-5">
-                    {list.map((elem, key) => (
-                        <QueueSketch value={elem} key={key} index={key}/>
-                    ))}
+                    <AnimatePresence exitBeforeEnter initial={false}>
+                        {list.map((elem, key) => (
+                            <motion.div key={key} exit={{ x: '-100vw' }}>
+                                <QueueSketch value={elem} key={key} index={key}/>
+                            </motion.div>
+                        ))}
+                    </AnimatePresence>
                 </div>
             </div>
         </React.Fragment>
