@@ -24,8 +24,11 @@ h1, h2, h3, h4, h5 {
 }
 
 .form-inline {
-    box-shadow: 2px 3px 20px 5px black;
     box-shadow: 1px 4px 20px 0 #000000b8;
+}
+
+.LLSketch {
+    box-shadow: none;
 }
 
 .alert {
@@ -89,6 +92,22 @@ body::-webkit-scrollbar {
     width: 2px;
     background-color: rgba(0, 0, 0, 0.82);
     border-radius: 40px;
+}
+
+.react-rotating-text-cursor {
+    animation: blinking-cursor 0.8s cubic-bezier(0.68, 0.01, 0.01, 0.99) 0s infinite;
+}
+
+@keyframes blinking-cursor {
+    0% {
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
 }
 
 /*.row {*/

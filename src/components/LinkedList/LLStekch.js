@@ -43,15 +43,15 @@ const sketch = (props) => {
         }
     }
     
-    const BadgeColor = colorContainer[Math.floor(Math.random() * 7)].toLowerCase()
+    const BadgeColor = colorContainer[Math.floor(Math.random() * 6)].toLowerCase()
 
     return (
         <React.Fragment>
             <motion.div variants={arrowVariants} initial="initial" animate="animate">
                 {(props.index !== 0)
                     ? (props.type === "SLL") 
-                    ? <FaLongArrowAltRight size={"50px"} color="black"/>
-                    : <MdCompareArrows size={"50px"} color="black"/>
+                    ? <FaLongArrowAltRight size={"50px"} className={"mx-3 mt-3"} color="black"/>
+                    : <MdCompareArrows size={"50px"} className={"mx-3 mt-3"} color="black"/>
                     : null}
             </motion.div>
             <motion.div variants={listVariants} initial="initial" whileHover="hover" animate="animate">
@@ -67,7 +67,7 @@ const sketch = (props) => {
                     </Popover>
                   }
                 >
-                    <div className="form-inline">
+                    <div className="form-inline LLSketch">
                       {(props.type === "DLL") 
                         ?  <h1><Badge style={{ border: '1px solid #2B2B52' }} variant={BadgeColor}>{(props.object[props.index-1] !== undefined) ? props.object[props.index-1] : 'Null'}</Badge></h1>
                         : null
