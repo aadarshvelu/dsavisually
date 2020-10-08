@@ -1,9 +1,12 @@
 import React from 'react';
 import ReactDOM from 'react-dom';
 import App from './App';
-import './assets/bootstrap/css/bootstrap.css'
-import './assets/css/style.css';
 import * as serviceWorker from './serviceWorker';
+
+/* CSS */
+import './assets/bootstrap/css/bootstrap.css';
+import './assets/css/style.css';
+import './assets/css/mobileStyle.css';
 
 ReactDOM.render(
   <React.StrictMode>

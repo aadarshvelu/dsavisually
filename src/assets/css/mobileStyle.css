@@ -1,0 +1,27 @@
+@media only screen and (max-width: 550px) {
+    .form-inline {
+        box-shadow: none;
+        display: grid-inline;
+        grid-template-rows: auto;
+        grid-template-columns: 100%;
+        grid-template-areas: 
+        "input"
+        "info danger success"
+        ;
+    }
+    .form-control {
+        grid-area: input;
+    }
+    .btn-success {
+        grid-area: success;
+    }
+    .btn-danger {
+        grid-area: danger;
+    }
+    .btn-info {
+        grid-area: info;
+    }
+    .linkedList {
+        margin: 0 5px;
+    }
+}

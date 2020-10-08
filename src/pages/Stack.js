@@ -51,7 +51,7 @@ const Stack = () => {
                 <motion.div variants={animateInputVariant} initial="initial"  animate="animate" style={{ marginTop: '50px' }}>
                     <div className="d-flex m-3 flex-wrap justify-content-around">
                         <div className="form-inline">
-                            <FormControl id={'textField'}  style={{ width: '200px' }} type={"text"} placeholder={"Enter a value to push!"}
+                            <FormControl id={'textField'}   type={"text"} placeholder={"Enter a value to push!"}
                                          onChange={(e) => (value = e.target.value)} onKeyDown={onSubmit}/>
                             <motion.button type="button" variants={animateBtnVariant} animate="animate" whileTap="tap"
                                            whileHover="hover" className="btn btn-success"  onClick={pushValue}>Push
@@ -68,7 +68,7 @@ const Stack = () => {
                     <div className="d-flex flex-column-reverse">
                         <AnimatePresence>
                             {list.map((elem, key) => (
-                                <motion.div key={key} exit={{ x: (key % 2 === 1) ? '-100vw' : '100vw' }}>
+                                <motion.div key={key} transition={{ ease: 'easeOut', duration: 1 }} exit={{ x: (key % 2 === 1) ? '-100vw' : '100vw' }}>
                                     <StackSketch value={elem} key={key} index={key}/>
                                 </motion.div>
                             ))}

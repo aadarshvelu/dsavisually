@@ -16,15 +16,20 @@ body {
 h1, h2, h3, h4, h5 {
     font-family: 'Abel', sans-serif;
     font-weight: bolder;
-    font-size: xx-large;
+    font-size: x-large;
 } 
 
+.linkedList {
+    width: 100%;
+    margin: 0 80px;
+}
+
 .card {
-    box-shadow: 2px 1px 20px 3px #000000b8;
+    box-shadow: 2px 1px 20px 3px #00000052;
 }
 
 .form-inline {
-    box-shadow: 1px 4px 20px 0 #000000b8;
+    box-shadow: 1px 4px 20px 0 #00000052;
 }
 
 .LLSketch {
@@ -32,7 +37,7 @@ h1, h2, h3, h4, h5 {
 }
 
 .alert {
-    box-shadow: 1px 4px 20px 0 #000000b8;
+    box-shadow: 1px 4px 20px 0 #00000052;
 }
 
 .dropdown-toggle {
@@ -92,6 +97,10 @@ body::-webkit-scrollbar {
     width: 2px;
     background-color: rgba(0, 0, 0, 0.82);
     border-radius: 40px;
+}
+
+.card-header {
+    padding: 0.5rem 1rem;
 }
 
 .react-rotating-text-cursor {

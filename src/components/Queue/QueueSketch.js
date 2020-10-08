@@ -3,16 +3,9 @@ import {Badge} from 'react-bootstrap';
 import { motion } from 'framer-motion';
 import {FaLongArrowAltLeft} from "react-icons/fa/index";
 
-const Sketch = (props) => {
+import colorContainer from '../colorContainer';
 
-    const colorContainer = [
-        "Primary",
-        "Success",
-        "Danger",
-        "Warning",
-        "Info",
-        "dark",
-    ];
+const Sketch = (props) => {
 
     const listVariants = {
         initial : {
@@ -46,14 +39,14 @@ const Sketch = (props) => {
             <div className="row">
                 <motion.div variants={arrowVariants} initial={"initial"} animate={"animate"}>
                     {
-                        (props.index !== 0)
-                            ? <FaLongArrowAltLeft size={"50px"} color="black" style={{ marginLeft: '35px', marginTop: '15px' }} />
-                            : null
+                     (props.index !== 0)
+                         ? <FaLongArrowAltLeft size={"50px"} color="black" style={{ marginLeft: '35px', marginTop: '15px' }} />
+                         : null
                     }
                 </motion.div>
                 <motion.div variants={listVariants} initial={"initial"} animate={"animate"} whileHover={"hover"}>
                     <h1 className={"pl-3"}><Badge
-                        variant={colorContainer[Math.floor(Math.random() * 6)].toLowerCase()}>{props.value}</Badge></h1>
+                        variant={colorContainer((props.value[0]).charCodeAt())}>{props.value}</Badge></h1>
                 </motion.div>
             </div>
         </React.Fragment>
