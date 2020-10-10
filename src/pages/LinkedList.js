@@ -14,7 +14,7 @@ import animateNoteVariant from '../components/Animations/NoteSectionVariants';
 const LinkedList = () => {
     return ( 
         <React.Fragment>
-            <div className="container">
+            <div className="linkedList">
                 <motion.div className="pt-3" variants={animateExplanationVariant}  initial="initial" whileHover="hover" animate="animate">
                     <Explanation name={"Linked-List"} type="SLL" isSketchAvailable={true}/>
                 </motion.div>

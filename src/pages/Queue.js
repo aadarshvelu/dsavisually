@@ -48,7 +48,7 @@ const Queue = () => {
                 <motion.div variants={animateInputVariant} initial="initial"  animate="animate" style={{ marginTop: '50px' }}>
                     <div className="d-flex m-3 flex-wrap justify-content-around">
                         <div className="form-inline">
-                            <Form.Control id={'textField'} type={"text"} ref={inputRef} placeholder={"Enter a value to Enqueue!"} style={{ width: '200px' }} onKeyDown={onSubmit}/>
+                            <Form.Control id={'textField'} type={"text"} ref={inputRef} placeholder={"Enter a value to Enqueue!"}  onKeyDown={onSubmit}/>
                             <motion.button type="button" variants={animateBtnVariant} animate="animate" whileTap="tap"
                                            whileHover="hover" className="btn btn-success"  onClick={pushValue}>Enqueue
                             </motion.button>

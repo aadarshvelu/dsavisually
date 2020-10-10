@@ -136,7 +136,7 @@ const BinaryTree = () => {
                 <motion.div variants={animateInputVariant} initial="initial"  animate="animate" style={{ marginTop: '50px' }}>
                     <div className="d-flex m-3 flex-wrap justify-content-around">
                         <div className="form-inline">
-                            <FormControl autoComplete={"false"} id={'textField'} type={"text"} style={{ width: '200px' }}
+                            <FormControl autoComplete={"false"} id={'textField'} type={"text"}
                                          placeholder={"Enter a value to Add!"} onChange={(e) => (textFieldValue = e.target.value)} onKeyDown={onSubmit}/>
                             <motion.button type="button" variants={animateBtnVariant} animate="animate" whileTap="tap"
                                            whileHover="hover" className="btn btn-success"  onClick={pushValue}>Push
