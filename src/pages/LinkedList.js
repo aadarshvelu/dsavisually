@@ -22,13 +22,13 @@ const LinkedList = () => {
                     <div className="alert alert-danger" style={{ width: '550px' }}>Enter Values To Add Or Enter Index Of The Value To Remove From List, Hover To See The Memory Address Of The Element, The Below Visualization Visualized As In The Diagram In The Above Collapse.</div>
                 </motion.div>
                 <motion.div variants={animateInputVariant} initial="initial"  animate="animate">
-                    <SSList/>
+                    <SSList />
                 </motion.div>
                 <motion.div className="pt-3" variants={animateExplanationVariant} initial="initial" whileHover="hover" animate="animate">
                     <Explanation name={"Doubly-Linked-List"} type={"DLL"} isSketchAvailable={true}/>
                 </motion.div>
                 <motion.div variants={animateInputVariant} style={{ marginBottom: '150px' }} initial="initial"  animate="animate">
-                    <DLList/>
+                    <DLList />
                 </motion.div>
             </div>
         </React.Fragment>
