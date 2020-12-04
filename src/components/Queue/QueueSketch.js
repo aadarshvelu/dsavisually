@@ -34,6 +34,8 @@ const Sketch = (props) => {
         }
     }
 
+    console.log(props, )
+
     return (
         <React.Fragment>
             <div className="row">
@@ -46,7 +48,7 @@ const Sketch = (props) => {
                 </motion.div>
                 <motion.div variants={listVariants} initial={"initial"} animate={"animate"} whileHover={"hover"}>
                     <h1 className={"pl-3"}><Badge
-                        variant={colorContainer((props.value[0]).charCodeAt())}>{props.value}</Badge></h1>
+                        variant={colorContainer((props.value).charCodeAt())}>{props.value}</Badge></h1>
                 </motion.div>
             </div>
         </React.Fragment>

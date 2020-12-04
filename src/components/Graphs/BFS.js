@@ -1,6 +1,13 @@
 import React from 'react';
-import {Badge, ButtonGroup, FormControl, Table, Alert} from "react-bootstrap";
+import { Badge, Form, Table, Alert } from "react-bootstrap";
 import QueueSketch from '../Queue/QueueSketch';
+import 'react-bootstrap-range-slider/dist/react-bootstrap-range-slider.css';
+import RangeSlider from 'react-bootstrap-range-slider';
+import Switch from 'react-ios-switch';
+
+/* Animations  */
+import { motion, AnimatePresence } from 'framer-motion';
+import animateBtnVariant from '../Animations/ButtonGrpVariants';
 
 const BFS = () => {
 
@@ -15,6 +22,10 @@ const BFS = () => {
     const [consoleDOM, updateConsole] = React.useState([]);
 
     const [isStarted, updateStarted] = React.useState(false);
+
+    const [executationSpeed, updateExecutationSpeed] = React.useState(100)
+
+    const [isAutomaticExecutation, updateTransimission] = React.useState(true)
 
     let pointer = 0, visitedArray = [0, 0, 0, 0, 0, 0], queue = [];
 
@@ -31,9 +42,18 @@ const BFS = () => {
         ]
     );
 
+
+    const inputRef = React.useRef(null)
+
+    const onSubmit = (evt) => {
+        if (evt.keyCode === 13) {
+            checkTheInput()
+        }
+    }
+
     const checkTheInput = () => {
         let list = [...arr];
-        for (let i = 0;i < list.length;i++) {
+        for (let i = 0; i < list.length; i++) {
             if (list[i] === parseInt(textFieldValue)) {
                 BFS();
                 break;
@@ -46,8 +66,35 @@ const BFS = () => {
             if (queueDOM.length !== 0) {
                 BFS();
             }
-        }, 4000);
+        }, getTime());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [visitedArrayDOM]);
+
+    const getTime = () => {
+        switch(parseInt(executationSpeed)) {
+            case 100: 
+                return 3000
+            case 50:
+                return 4000
+            case 0:
+                return 5000
+            default:
+                return 3000
+        }
+    }
+
+    const getToolTip = (label) => {
+        switch (parseInt(label)) {
+            case 100: 
+                return 'Delay 3sec'
+            case 50:
+                return 'Delay 4sec'
+            case 0:
+                return 'Delay 5sec'
+            default:
+                return 'Delay 3sec'
+        }
+    }
 
     const enQueue = (value) => {
         let newQueue = [...queue];
@@ -110,7 +157,7 @@ const BFS = () => {
     };
 
     const flush = () => {
-        document.getElementById('textField').value = "";
+        inputRef.current.value = "";
         updateVisitedArray([0, 0, 0, 0, 0, 0]);
         updatePointer(0);
         updateQueue([]);
@@ -121,7 +168,26 @@ const BFS = () => {
 
     return (
         <React.Fragment>
-            <p style={{fontSize: "30px"}}>BFS : </p>
+            <h2 style={{ fontSize: '40px' }}><span className="badge badge-success">BFS : </span></h2>
+            <div className="d-flex flex-wrap justify-content-center">
+               <div className={"controls"} variant='dark'>
+                    <div className="col-sm-12 col-lg-5 justify-content-sm-center align-self-center">
+                         <div className="d-flex justify-content-lg-start justify-content-md-center justify-content-sm-center">
+                             <p className="mr-3 pt-2">Manual</p>
+                                 <motion.div whileHover={{ scale: 1.1 }} transiton={{ ease: 'back-out', duration: 1 }}>
+                                    <Switch className={"mt-2"} checked={isAutomaticExecutation} onChange={checked => updateTransimission(checked)} />
+                                 </motion.div>
+                             <p className="ml-3 pt-2">Auto</p>
+                         </div>
+                     </div>
+                     <div className="col-sm-12 col-lg-7 d-flex align-items-center justify-content-start justify-content-md-center justify-content-sm-center">
+                         <p className="mr-3 text-nowrap pt-2">Speed Of Execution : </p>
+                         <motion.div whileHover={{ scale: 1.1 }} transiton={{ ease: 'back-out', duration: 1 }}>
+                            <RangeSlider value={executationSpeed} variant={'dark'} step={50} tooltipPlacement={'top'} tooltip={'auto'} tooltipLabel={label => getToolTip(label)} onChange={changeEvent => updateExecutationSpeed(changeEvent.target.value)} />
+                         </motion.div>
+                     </div>
+                 </div>
+            </div>
             <div className="row">
                 <div className="col">
                     <div className="visitedArray">
@@ -146,11 +212,15 @@ const BFS = () => {
                         </div>
                     </div>
                     <div className="row">
-                        <p style={{fontSize: "30px", textAlign: "center"}}><Badge variant={"info"} pill>Queue : </Badge>
-                        </p>
-                        {queueDOM.map((val, index) => (
-                            <QueueSketch value={val} key={index}/>
-                        ))}
+                        <p style={{fontSize: "30px", textAlign: "center"}}><Badge variant={"info"} pill>Queue : </Badge></p>
+                        <br/>
+                        <AnimatePresence exitBeforeEnter initial={false}>
+                            {queueDOM.map((val, index) => (
+                                <motion.div key={index} exit={{ x: '-100vw' }}>
+                                    <QueueSketch value={val.toString()} key={index} index={index}/>
+                                </motion.div>
+                            ))}
+                        </AnimatePresence>
                     </div>
                     <div className="row d-flex flex-wrap justify-content-center">
                         <Alert variant={"success"}>BFS
@@ -161,12 +231,16 @@ const BFS = () => {
                         <h2 style={{paddingLeft: "10px"}}><Badge variant={"dark"}>{pointerDOM}</Badge></h2>
                     </div>
                     <div className="d-flex flex-wrap justify-content-center">
-                        <ButtonGroup>
-                            <FormControl id={'textField'} type={"text"} placeholder={"Enter a value to Start BFS!"}
-                                         onChange={(e) => (textFieldValue = e.target.value)}/>
-                            <button onClick={checkTheInput} className="btn btn-outline-success" disabled={isStarted}>Start</button>
-                            <button onClick={flush} className="btn btn-outline-danger">Reset</button>
-                        </ButtonGroup>
+                        <div className="form-inline">
+                            <Form.Control type={"text"} ref={inputRef} placeholder={"Enter a value to Start BFS!"}
+                                          onKeyDown={onSubmit} onChange={(e) => (textFieldValue = e.target.value)}/>
+                            <motion.button type="button" variants={animateBtnVariant} animate="animate" whileTap="tap"
+                                           whileHover="hover" className="btn btn-success" onClick={checkTheInput} disabled={isStarted}>Start
+                            </motion.button>
+                            <motion.button type="button" variants={animateBtnVariant} animate="animate" whileTap="tap"
+                                           whileHover="hover" className="btn btn-danger" onClick={flush}>Reset
+                            </motion.button>
+                        </div>
                     </div>
                 </div>
             </div>

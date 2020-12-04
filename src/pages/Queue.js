@@ -1,6 +1,6 @@
 import React from 'react';
 import Explanation from "../components/Explanation";
-import {Button, ButtonGroup, Form, FormControl} from "react-bootstrap";
+import { Form } from "react-bootstrap";
 import QueueSketch from "../components/Queue/QueueSketch";
 import {AnimatePresence, motion} from "framer-motion";
 import animateBtnVariant from "../components/Animations/ButtonGrpVariants";

@@ -11,6 +11,8 @@
 
 body {
     background-image: linear-gradient(to left, #65379B 0%, #886AEA 53%, #6457C6 100%);
+    scrollbar-width: 8px;          
+    scrollbar-color: rgba(168, 168, 168, 0.603) rgba(0, 0, 0, 0.808);
 }
 
 h1, h2, h3, h4, h5 {
@@ -25,7 +27,8 @@ h1, h2, h3, h4, h5 {
 }
 
 .card {
-    box-shadow: 2px 1px 20px 3px #00000052;
+    /* box-shadow: 2px 1px 20px 3px #00000052; */
+    background-color: rgba(255, 255, 255, 0.6);
 }
 
 .form-inline {
@@ -78,55 +81,67 @@ p {
 }
 
 body::-webkit-scrollbar {
-    display: none;
+    width: 8px;
 }
 
-.table-responsive::-webkit-scrollbar-track {
-    -webkit-box-shadow: inset 0 0 1px rgba(0, 0, 0, 0.3);
-    background-color: transparent;
+body::-webkit-scrollbar-track { 
+    background-color: rgba(0, 0, 0, 0.808);
+} 
+
+body::-webkit-scrollbar-thumb { 
+    background: rgba(168, 168, 168, 0.603); 
+    border-radius: 50px;
+} 
+
+.table-dark {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.table-responsive {
+    scrollbar-width: 8px;          
+    scrollbar-color: rgba(168, 168, 168, 0.603) transparent;
 }
 
 .table-responsive::-webkit-scrollbar {
     width: 8px;
-    height: 7px;
-    border-radius: 40px;
+    height: 8px;
+    scrollbar-width: 8px;          
+    scrollbar-color: rgba(168, 168, 168, 0.603) transparent;
+}
+
+.table-responsive::-webkit-scrollbar-track {
     background-color: transparent;
 }
 
 .table-responsive::-webkit-scrollbar-thumb {
-    width: 2px;
-    background-color: rgba(0, 0, 0, 0.82);
-    border-radius: 40px;
+    background: rgba(0, 0, 0, 0.808); 
+    border-radius: 50px;
 }
 
 .card-header {
     padding: 0.5rem 1rem;
 }
 
-.react-rotating-text-cursor {
-    animation: blinking-cursor 0.8s cubic-bezier(0.68, 0.01, 0.01, 0.99) 0s infinite;
+.controls {
+    width: auto;
+    height: auto;
+    background-color: rgba(255, 255, 255, 0.5);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding: 5px;
+    margin: 10px;
+    border-radius: 15px;
 }
 
-@keyframes blinking-cursor {
-    0% {
-        opacity: 0;
-    }
-    50% {
-        opacity: 1;
-    }
-    100% {
-        opacity: 0;
-    }
+/* .row {
+   background-color: darkgreen;
+   border-color: deepskyblue;
+   border: dotted;
 }
 
-/*.row {*/
-/*    background-color: darkgreen;*/
-/*    border-color: deepskyblue;*/
-/*    border: dotted;*/
-/*}*/
-
-/*.col {*/
-/*    background-color: #e3afff;*/
-/*    border-color: #101a8b;*/
-/*    border: dotted;*/
-/*}*/
+.col {
+   background-color: #e3afff;
+   border-color: #101a8b;
+   border: dotted;
+} */
