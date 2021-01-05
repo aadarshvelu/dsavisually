@@ -42,7 +42,6 @@ const BFS = () => {
         ]
     );
 
-
     const inputRef = React.useRef(null)
 
     const onSubmit = (evt) => {

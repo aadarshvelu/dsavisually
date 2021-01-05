@@ -34,8 +34,6 @@ const Sketch = (props) => {
         }
     }
 
-    console.log(props, )
-
     return (
         <React.Fragment>
             <div className="row">

@@ -1,6 +1,6 @@
-import React, {useEffect} from 'react';
+import React from 'react';
 
-import {Alert} from "react-bootstrap";
+import { Alert } from "react-bootstrap";
 
 import GD1 from "../../assets/GraphPracImg/GD1.png";
 
@@ -24,6 +24,12 @@ const sketch = () => {
                     </div>
                 </div>
                 <BFS/>
+                <br/>
+                <div className="Imgs">
+                    <div className="d-flex flex-wrap justify-content-center">
+                        <img src={GD1} alt={""} className="img-thumbnail"/>
+                    </div>
+                </div>
                 <br/>
                 <DFS/>
             </div>
