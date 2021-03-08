@@ -1,7 +1,7 @@
 import React from "react";
 
-import DirectedGraphImg from '../../assets/GraphExplanationImg/D.png';
-import UndirectedGraphImg from "../../assets/GraphExplanationImg/UD.png";
+import DirectedGraphImg from '../../assets/GraphExplanationImg/D.svg';
+import UndirectedGraphImg from "../../assets/GraphExplanationImg/UD.svg";
 
 const explanation = () => {
 

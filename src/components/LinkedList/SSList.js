@@ -74,7 +74,6 @@ const SLList = () => {
                     <LLSketch type={"SLL"} value={val} index={key} object={SLListAddressList} key={key}/>
                 ))}
             </div>
-            <hr/>
         </React.Fragment>
     );
 };

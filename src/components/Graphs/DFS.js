@@ -1,6 +1,10 @@
 import React from 'react';
-import {Badge, ButtonGroup, FormControl, Table, Alert} from "react-bootstrap";
+import {Badge, Form, Table, Alert} from "react-bootstrap";
 import StackSketch from "../Stack/StackSketch";
+
+/* Animations  */
+import { motion, AnimatePresence } from 'framer-motion';
+import animateBtnVariant from '../Animations/ButtonGrpVariants';
 
 const DFS = () => {
 
@@ -16,6 +20,8 @@ const DFS = () => {
 
     const [isStarted, updateStarted] = React.useState(false);
 
+    const [isToDisableReset, updateResetState] = React.useState(false)
+
     let pointer = 0, visitedArray = [0, 0, 0, 0, 0, 0], stack = [];
 
     const arr = [1, 2, 5, 6, 9, 10];
@@ -30,6 +36,14 @@ const DFS = () => {
             [10, [2, 5]]
         ]
     );
+
+    const inputRef = React.useRef(null)
+
+    const onSubmit = (evt) => {
+        if (evt.keyCode === 13) {
+            checkTheInput()
+        }
+    }
 
     const checkTheInput = () => {
         let list = [...arr];
@@ -120,12 +134,13 @@ const DFS = () => {
     };
 
     const flush = () => {
-        document.getElementById('textField2').value = "";
+        inputRef.current.value = "";
         updateStack([]);
         updateVisitedArray([0, 0, 0, 0, 0, 0]);
         updatePointer(0);
         updateConsole([]);
         updateStarted(false);
+        updateResetState(false);
         console.clear();
     };
 
@@ -140,7 +155,7 @@ const DFS = () => {
 
     return (
         <React.Fragment>
-            <p style={{fontSize: "30px"}}>DFS : </p>
+            <h2 style={{ fontSize: '40px' }}><span className="badge badge-danger">DFS : </span></h2>
             <div className="row">
                 <div className="col">
                     <div className="Visited-Array">
@@ -176,19 +191,28 @@ const DFS = () => {
                 </div>
                 <div className="col">
                     <p style={{fontSize: "30px", textAlign: "center"}}><Badge variant={"info"} pill>Stack : </Badge></p>
-                    {stackDOM.map((val, index) => (
-                        <StackSketch value={val} id={val} key={index}/>
-                    ))}
+                    <AnimatePresence>
+                        {stackDOM.map((elem, key) => (
+                            <motion.div key={key} transition={{ ease: 'easeOut', duration: 1 }} exit={{ x: (key % 2 === 1) ? '-100vw' : '100vw' }}>
+                                <StackSketch value={elem + ""} key={key} index={key}/>
+                            </motion.div>
+                        ))}
+                    </AnimatePresence>
                 </div>
             </div>
             <div className="d-flex flex-wrap justify-content-center">
-                <ButtonGroup>
-                    <FormControl id={'textField2'} type={"text"} placeholder={"Enter a value to Start DFS! "}
-                                 onChange={(e) => (textFieldValue = e.target.value)}/>
-                    <button onClick={checkTheInput} className="btn btn-outline-success" disabled={isStarted}>Start</button>
-                    <button onClick={flush} className="btn btn-outline-danger">Reset</button>
-                </ButtonGroup>
-            </div>
+                        <div className="form-inline">
+                            <Form.Control type={"text"} ref={inputRef} placeholder={"Enter a value to Start DFS!"}
+                                          onKeyDown={onSubmit} onChange={(e) => (textFieldValue = e.target.value)}/>
+                            <motion.button type="button" variants={animateBtnVariant} animate="animate" whileTap="tap"
+                                           whileHover="hover" className="btn btn-success" onClick={checkTheInput} disabled={isStarted}>Start
+                            </motion.button>
+                            <motion.button type="button" variants={animateBtnVariant} animate="animate" whileTap="tap"
+                                           whileHover="hover" className="btn btn-danger" onClick={flush} disabled={isToDisableReset}>Reset
+                            </motion.button>
+                        </div>
+                    </div>
+            <div style={{ paddingTop: '20%' }} />
          </React.Fragment>
     )
 

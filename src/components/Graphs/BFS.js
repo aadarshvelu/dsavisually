@@ -2,14 +2,18 @@ import React from 'react';
 import { Badge, Form, Table, Alert } from "react-bootstrap";
 import QueueSketch from '../Queue/QueueSketch';
 import 'react-bootstrap-range-slider/dist/react-bootstrap-range-slider.css';
-import RangeSlider from 'react-bootstrap-range-slider';
-import Switch from 'react-ios-switch';
 
 /* Animations  */
 import { motion, AnimatePresence } from 'framer-motion';
 import animateBtnVariant from '../Animations/ButtonGrpVariants';
 
-const BFS = () => {
+const BFS = (props) => {
+
+    const {
+        isAutomaticExecutation,
+        executationSpeed,
+        updatePanelBoardState,
+    } = props
 
     let textFieldValue;
 
@@ -23,9 +27,11 @@ const BFS = () => {
 
     const [isStarted, updateStarted] = React.useState(false);
 
-    const [executationSpeed, updateExecutationSpeed] = React.useState(100)
+    const [whiteBoard, updateWhiteBoard] = React.useState(['Start Traversal !'])
 
-    const [isAutomaticExecutation, updateTransimission] = React.useState(true)
+    const [isCompleted, updateDone] = React.useState(false)
+
+    const [isToDisableReset, updateResetState] = React.useState(false)
 
     let pointer = 0, visitedArray = [0, 0, 0, 0, 0, 0], queue = [];
 
@@ -42,33 +48,22 @@ const BFS = () => {
         ]
     );
 
-
-    const inputRef = React.useRef(null)
-
-    const onSubmit = (evt) => {
-        if (evt.keyCode === 13) {
-            checkTheInput()
-        }
-    }
-
-    const checkTheInput = () => {
-        let list = [...arr];
-        for (let i = 0; i < list.length; i++) {
-            if (list[i] === parseInt(textFieldValue)) {
-                BFS();
-                break;
-            }
-        }
-    }
+    React.useEffect(() => {
+        flush()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [isAutomaticExecutation])
 
     React.useEffect(() => {
         setTimeout(() => {
-            if (queueDOM.length !== 0) {
+            if (queueDOM.length !== 0 && !isAutomaticExecutation) {
+                writeInWhiteBoard(queueDOM[0])
                 BFS();
             }
         }, getTime());
     // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [visitedArrayDOM]);
+
+    const inputRef = React.useRef(null)
 
     const getTime = () => {
         switch(parseInt(executationSpeed)) {
@@ -83,17 +78,48 @@ const BFS = () => {
         }
     }
 
-    const getToolTip = (label) => {
-        switch (parseInt(label)) {
-            case 100: 
-                return 'Delay 3sec'
-            case 50:
-                return 'Delay 4sec'
-            case 0:
-                return 'Delay 5sec'
-            default:
-                return 'Delay 3sec'
+    const onSubmit = (evt) => {
+        if (evt.keyCode === 13) {
+            checkTheInput()
         }
+    }
+
+    const checkTheInput = () => {
+        let list = [...arr];
+        for (let i = 0; i < list.length; i++) {
+            if (list[i] === parseInt(textFieldValue)) {
+                updateWhiteBoard([`You Have Started Traversal With Value ${textFieldValue}, The Value ${textFieldValue} Is Pushed To Queue And Marked As Visited In Visited Array, So The Value ${textFieldValue} Has ${adjacencyMap.get(parseInt(textFieldValue)).length} Adjacents, ${adjacencyMap.get(parseInt(textFieldValue))} Are Pushed To Queue And Marked As Visited In Visited Array And Dequeue The Value ${textFieldValue} And Print The Value In Console.`])
+                BFS();
+                break;
+            }
+        }
+    }
+
+    const writeInWhiteBoard = (value) => {
+       
+        const hasVisitedAdjacents = (list) => {
+            for (let i in list) {
+                if (visitedArrayDOM[arr.indexOf(parseInt(list[i]))] === 1) {
+                    return true
+                }
+            }
+            return false
+        }
+
+        const getUnvisitedAdjacents = (list) => {
+            const unvisited = []
+            const visited = []
+            for (let i in list) {
+                if (visitedArrayDOM[arr.indexOf(parseInt(list[i]))] === 0) {
+                    unvisited.push(list[i])
+                } else {
+                    visited.push(list[i])
+                }
+            }
+            return `Here ${visited.length > 1 ? `values`: `value`} ${visited} Are Already Visited ${unvisited.length > 0 ? `So, Pushing The Unvisited ${unvisited} ${unvisited.length > 1 ? `values`: `value`} To Queue And Marked As Visited In Visited Array` : ``}`
+        }
+
+        updateWhiteBoard([...whiteBoard,`The Value ${value} Has ${adjacencyMap.get(parseInt(value)).length} Adjacents, ${(hasVisitedAdjacents(adjacencyMap.get(parseInt(value))) ? getUnvisitedAdjacents(adjacencyMap.get(parseInt(value))) : `${adjacencyMap.get(parseInt(value))} Are Pushed To Queue`)} And Dequeue The Value ${value} And Print The Value In Console.`])
     }
 
     const enQueue = (value) => {
@@ -113,6 +139,8 @@ const BFS = () => {
 
     const BFS = () => {
         updateStarted(true);
+        updateResetState(true && !isAutomaticExecutation)
+        updatePanelBoardState(true && !isAutomaticExecutation)
         queue = [...queueDOM];
         visitedArray = [...visitedArrayDOM];
         pointer = pointerDOM;
@@ -128,6 +156,10 @@ const BFS = () => {
         }
         if (pointer !== pointerDOM) {
             updateConsole([...consoleDOM, pointer]);
+        }
+        if ([...consoleDOM, pointer].length === 6) {
+            updateDone(true)
+            updateResetState(false)
         }
         hadVisited(pointer);
         rePaintDOM();
@@ -156,6 +188,13 @@ const BFS = () => {
         return adjacencyList;
     };
 
+    const validateProceed = () => {
+        if (isStarted && !isCompleted) {
+            writeInWhiteBoard(queueDOM[0])
+            BFS()
+        }
+    }
+
     const flush = () => {
         inputRef.current.value = "";
         updateVisitedArray([0, 0, 0, 0, 0, 0]);
@@ -163,31 +202,16 @@ const BFS = () => {
         updateQueue([]);
         updateConsole([]);
         updateStarted(false);
+        updateDone(false);
+        updateResetState(false);
+        updatePanelBoardState(false);
+        updateWhiteBoard(['Start Traversal !']);
         console.clear();
     };
 
     return (
         <React.Fragment>
             <h2 style={{ fontSize: '40px' }}><span className="badge badge-success">BFS : </span></h2>
-            <div className="d-flex flex-wrap justify-content-center">
-               <div className={"controls"} variant='dark'>
-                    <div className="col-sm-12 col-lg-5 justify-content-sm-center align-self-center">
-                         <div className="d-flex justify-content-lg-start justify-content-md-center justify-content-sm-center">
-                             <p className="mr-3 pt-2">Manual</p>
-                                 <motion.div whileHover={{ scale: 1.1 }} transiton={{ ease: 'back-out', duration: 1 }}>
-                                    <Switch className={"mt-2"} checked={isAutomaticExecutation} onChange={checked => updateTransimission(checked)} />
-                                 </motion.div>
-                             <p className="ml-3 pt-2">Auto</p>
-                         </div>
-                     </div>
-                     <div className="col-sm-12 col-lg-7 d-flex align-items-center justify-content-start justify-content-md-center justify-content-sm-center">
-                         <p className="mr-3 text-nowrap pt-2">Speed Of Execution : </p>
-                         <motion.div whileHover={{ scale: 1.1 }} transiton={{ ease: 'back-out', duration: 1 }}>
-                            <RangeSlider value={executationSpeed} variant={'dark'} step={50} tooltipPlacement={'top'} tooltip={'auto'} tooltipLabel={label => getToolTip(label)} onChange={changeEvent => updateExecutationSpeed(changeEvent.target.value)} />
-                         </motion.div>
-                     </div>
-                 </div>
-            </div>
             <div className="row">
                 <div className="col">
                     <div className="visitedArray">
@@ -211,9 +235,18 @@ const BFS = () => {
                             </Table>
                         </div>
                     </div>
+                    <div className="alert alert-primary">
+                        <p className="text-center">White Board</p>
+                        {whiteBoard.map((values, index) => (
+                            <React.Fragment>
+                                <br/>
+                                {`${index+1}) ${values}`}
+                                <br/>
+                            </React.Fragment>
+                        ))}
+                    </div>
                     <div className="row">
-                        <p style={{fontSize: "30px", textAlign: "center"}}><Badge variant={"info"} pill>Queue : </Badge></p>
-                        <br/>
+                        <p style={{fontSize: "30px", textAlign: "center", marginRight: '20px' }}><Badge variant={"info"} pill>Queue : </Badge></p>
                         <AnimatePresence exitBeforeEnter initial={false}>
                             {queueDOM.map((val, index) => (
                                 <motion.div key={index} exit={{ x: '-100vw' }}>
@@ -222,13 +255,20 @@ const BFS = () => {
                             ))}
                         </AnimatePresence>
                     </div>
+                    <div disabled={true} className="d-flex justify-content-center m-4">
+                        {(isAutomaticExecutation && isStarted) && 
+                            <motion.div className="btn btn-dark btn-lg" onClick={validateProceed} variants={animateBtnVariant} whileHover="hover" whileTap="tap" animate="animate">
+                                { !isCompleted ? 'Proceed' : 'Done!' }
+                            </motion.div>
+                        }
+                    </div>
                     <div className="row d-flex flex-wrap justify-content-center">
                         <Alert variant={"success"}>BFS
                             : {(consoleDOM.length !== 0) ? consoleDOM.map(item => ("  " + item)) : null}</Alert>
                     </div>
                     <div className="row">
                         <p style={{fontSize: "30px"}}>Pointer : </p>
-                        <h2 style={{paddingLeft: "10px"}}><Badge variant={"dark"}>{pointerDOM}</Badge></h2>
+                        <h5 style={{ paddingLeft: "10px", marginTop: '8px' }}><Badge variant={"dark"}>{pointerDOM}</Badge></h5>
                     </div>
                     <div className="d-flex flex-wrap justify-content-center">
                         <div className="form-inline">
@@ -238,7 +278,7 @@ const BFS = () => {
                                            whileHover="hover" className="btn btn-success" onClick={checkTheInput} disabled={isStarted}>Start
                             </motion.button>
                             <motion.button type="button" variants={animateBtnVariant} animate="animate" whileTap="tap"
-                                           whileHover="hover" className="btn btn-danger" onClick={flush}>Reset
+                                           whileHover="hover" className="btn btn-danger" onClick={flush} disabled={isToDisableReset}>Reset
                             </motion.button>
                         </div>
                     </div>

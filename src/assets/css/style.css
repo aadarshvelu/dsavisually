@@ -3,16 +3,27 @@
 @import url('https://fonts.googleapis.com/css2?family=Lemon&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Abel&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Langar&display=swap');
 
 * {
     margin: 0;
     padding: 0;
 }
 
+html {
+    height: 100%;
+}
+
 body {
     background-image: linear-gradient(to left, #65379B 0%, #886AEA 53%, #6457C6 100%);
     scrollbar-width: 8px;          
     scrollbar-color: rgba(168, 168, 168, 0.603) rgba(0, 0, 0, 0.808);
+    overflow-x: hidden;
+    height: 100%;
+}
+
+#root {
+    height: 100%;
 }
 
 h1, h2, h3, h4, h5 {
@@ -132,6 +143,46 @@ body::-webkit-scrollbar-thumb {
     padding: 5px;
     margin: 10px;
     border-radius: 15px;
+}
+
+/* Footer Styles */
+
+.footer {
+    width: 100%;
+    background-color: #37383a ;
+    text-align: center;
+    padding: 10px 0;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+}
+
+.cmpName {
+    font-style: italic;
+    font-size: 12px;
+    font-family: 'Langar', cursive;
+    margin: 0;
+    color: rgba(250, 250, 250, 0.87);
+}
+
+.devNote {
+    font-style: italic;
+    font-size: 12px;
+    font-family: 'Langar', cursive;
+    margin: 0;
+    color: rgba(250, 250, 250, 0.87);
+}
+
+.footerLink {
+    text-decoration: underline;
+    font-family: 'Langar', cursive;
+    font-size: 15px;
+    padding-left: 3px;
+    color: rgba(250, 250, 250, 0.87);
+}
+
+.footerLink:hover {
+    color: rgba(9, 240, 190, 0.705);
 }
 
 /* .row {

@@ -35,6 +35,10 @@ function App() {
                   <Route path='/quickSort' component={QuickSort}/>
               </Switch>
             </Router>
+           <div className="footer">
+              <p className="cmpName">A Binatricx Product.</p>
+              <p className="devNote">Developed And Maintained By <a href="https://master.d3n1hjixdwngm2.amplifyapp.com/" target="_blank" rel="noopener noreferrer" className="footerLink">AV</a></p>
+           </div>
         </React.Fragment>
   );
 }
