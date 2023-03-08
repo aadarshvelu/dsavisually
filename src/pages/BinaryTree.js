@@ -91,7 +91,7 @@ const BinaryTree = () => {
                     <Explanation name={"Binary Tree"} type={"BST"} isSketchAvailable={true}/>
                 </motion.div>
                 <motion.div className="d-flex flex-wrap justify-content-center pt-4" drag dragConstraints={{ left: 0, right: 0, top: 0, bottom: 0 }} dragElastic={1} variants={animateNoteVariant} initial="initial" whileHover="hover" animate="animate">
-                    <Alert variant="success" style={{ width: '70%' }}>
+                    <Alert variant="success" style={{ width: '80%' }}>
                         <Alert.Heading>Hey, You can only add up to 7 values only. Duplicate values are not allowed.</Alert.Heading>
                         <hr/>
                             <div className="typewriter" ref={typeWriterText} ></div>

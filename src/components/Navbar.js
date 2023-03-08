@@ -36,7 +36,7 @@ const NavBar = () => {
                     <motion.div variants={animateRouteVariant} whileTap="tap" whileHover="hover" animate="animate">
                         <NavLink className="nav-link" to="/gt" activeClassName="active" style={{fontFamily: "'Pragati Narrow', sans-serif", fontSize : "20px"}}>Graph Theory</NavLink>
                     </motion.div>
-                    <motion.div variants={animateRouteVariant} whileTap="tap" whileHover="hover" animate="animate">
+                    {/* <motion.div variants={animateRouteVariant} whileTap="tap" whileHover="hover" animate="animate">
                         <NavLink className="nav-link" to="/heaps" activeClassName="active" style={{fontFamily: "'Pragati Narrow', sans-serif", fontSize : "20px"}}>Heaps</NavLink>
                     </motion.div>
                     <motion.div>
@@ -51,7 +51,7 @@ const NavBar = () => {
                             <NavLink className="dropdown-item" to="/quickSort" activeClassName="active">Quick Sort</NavLink>
                             <NavDropdown.Divider/>
                         </NavDropdown>
-                    </motion.div>
+                    </motion.div> */}
                 </Nav>
             </Navbar.Collapse>
         </Navbar>

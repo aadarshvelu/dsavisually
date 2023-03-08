@@ -69,13 +69,13 @@ const Sketch = () => {
                         </div>
                     </div>
                 </div>
-                <motion.div initial={{ x: '-50vw' }} animate={{ x: 0 }} transition={{ duration: 1.8 }}>
+                <motion.div initial={{ x: '-50vw' }} animate={{ x: 0 }} transition={{ duration: 1.8 }}  style={{ marginBottom: "70px" }}>
                     <BFS executationSpeed={executationSpeed} isAutomaticExecutation={isAutomaticExecutation} updatePanelBoardState={updatePanelBoardState} />
                 </motion.div>
                 <br/>
-                <motion.div initial={{ x: '50vw' }} animate={{ x: 0 }} transition={{ duration: 1.8 }}>
+                {/* <motion.div initial={{ x: '50vw' }} animate={{ x: 0 }} transition={{ duration: 1.8 }}>
                     <DFS/>
-                </motion.div>
+                </motion.div> */}
             </div>
         </React.Fragment>
     )
